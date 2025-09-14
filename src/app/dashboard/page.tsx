@@ -45,12 +45,13 @@ import {
 import { appointments, healthStats, medicalRecords, patients } from "@/lib/data";
 import { useEffect, useState } from "react";
 import { HealthStat, Patient } from "@/lib/types";
+import { usePathname } from "next/navigation";
 
 // Helper to generate dynamic trend data
 const generateHealthTrendsData = (patientId: string) => {
     const data = [];
     // Use patientId to seed randomness for consistency
-    const seed = patientId.charCodeAt(0) || 1;
+    const seed = patientId.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0) || 1;
     let lastSystolic = 115 + (seed % 15); // Start between 115-130
     let lastDiastolic = 75 + (seed % 10); // Start between 75-85
 
@@ -76,7 +77,7 @@ const generateHealthTrendsData = (patientId: string) => {
 
 const generateImprovementData = (patientId: string) => {
     const data = [];
-    const seed = patientId.charCodeAt(1) || 1;
+    const seed = patientId.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0) + 1 || 2;
     let lastMood = 6 + (seed % 2); // Start mood between 6-8
     let lastEnergy = 5 + (seed % 2); // Start energy between 5-7
 
@@ -102,6 +103,7 @@ const generateImprovementData = (patientId: string) => {
 
 
 export default function DashboardPage() {
+  const pathname = usePathname();
   const [activePatient, setActivePatient] = useState<Patient | null>(null);
   const [healthTrendsData, setHealthTrendsData] = useState<any[]>([]);
   const [dailyImprovementStats, setDailyImprovementStats] = useState<any[]>([]);
@@ -153,7 +155,7 @@ export default function DashboardPage() {
         setNextAppointmentIn(null);
       }
     }
-  }, []);
+  }, [pathname]);
 
   const bpChartConfig = {
     systolic: {
@@ -178,8 +180,8 @@ export default function DashboardPage() {
   };
 
   const latestBloodPressure = latestHealthStats?.bloodPressure;
-  // This is a dummy calculation for demonstration
-  const bpChange = latestHealthStats ? -2 + (activePatient?.id.charCodeAt(0) % 5 - 2) : 0;
+  
+  const bpChange = latestHealthStats && activePatient ? -2 + (activePatient.id.split('').reduce((a,c) => a + c.charCodeAt(0), 0) % 5 - 2) : 0;
 
   return (
     <div className="flex flex-col gap-4 md:gap-8">
@@ -196,7 +198,7 @@ export default function DashboardPage() {
               {latestBloodPressure ? `${latestBloodPressure.systolic}/${latestBloodPressure.diastolic} mmHg` : 'N/A'}
             </div>
             <p className="text-xs text-muted-foreground">
-              {bpChange > 0 ? `+${bpChange}`: bpChange}% from last measurement
+              {bpChange.toFixed(1)}% from last measurement
             </p>
           </CardContent>
         </Card>

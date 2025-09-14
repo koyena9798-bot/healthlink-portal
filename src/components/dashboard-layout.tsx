@@ -81,9 +81,9 @@ export default function DashboardLayout({
   const handlePatientChange = (patientId: string) => {
     setActivePatient(patientId);
     localStorage.setItem("activePatient", patientId);
-    // Force a re-render of the child component by navigating to the same path
-    // A bit of a hack, but effective for this prototype structure
-     router.replace(pathname);
+    // A bit of a hack to force a re-render on the same page.
+    // In a full-fledged app, you might use a more robust state management solution.
+    router.push(pathname + '?t=' + new Date().getTime());
   };
 
 
