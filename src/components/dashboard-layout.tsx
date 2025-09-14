@@ -72,7 +72,7 @@ export default function DashboardLayout({
     router.push("/");
   };
 
-  const GuardianPatientSelector = () => (
+  const PatientSelector = () => (
     <div className="p-2">
       <Select value={activePatient} onValueChange={setActivePatient}>
         <SelectTrigger className="h-9">
@@ -104,7 +104,7 @@ export default function DashboardLayout({
             <span>HealthLink</span>
           </Link>
         </SidebarHeader>
-        {role === "guardian" && <GuardianPatientSelector />}
+        {(role === "guardian" || role === "doctor") && <PatientSelector />}
         <SidebarContent>
           <SidebarMenu>
             {navItems.map((item) => (
