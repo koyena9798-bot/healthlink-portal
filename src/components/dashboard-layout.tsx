@@ -48,6 +48,10 @@ const navItems = [
   { href: "/dashboard/tracking", icon: CalendarCheck, label: "Health Tracking" },
 ];
 
+const doctorGuardianNavItems = [
+    { href: "/dashboard/my-patients", icon: Users, label: "My Patients" }
+];
+
 export default function DashboardLayout({
   children,
 }: {
@@ -81,8 +85,6 @@ export default function DashboardLayout({
   const handlePatientChange = (patientId: string) => {
     setActivePatient(patientId);
     localStorage.setItem("activePatient", patientId);
-    // This now correctly triggers a re-render on the dashboard page
-    // by updating the URL's search parameters, which the page is listening to.
     router.push(pathname + '?patient=' + patientId);
   };
 
@@ -110,7 +112,6 @@ export default function DashboardLayout({
           {patients.map((p) => (
             <SelectItem key={p.id} value={p.id}>
               <div className="flex items-center gap-2">
-                {/* Simplified view for selector */}
                 <span>{p.name}</span>
               </div>
             </SelectItem>
@@ -148,6 +149,19 @@ export default function DashboardLayout({
                 </Link>
               </SidebarMenuItem>
             ))}
+             {(role === "guardian" || role === "doctor") && doctorGuardianNavItems.map((item) => (
+                 <SidebarMenuItem key={item.href}>
+                    <Link href={item.href} legacyBehavior passHref>
+                        <SidebarMenuButton
+                        isActive={pathname === item.href}
+                        className="justify-start"
+                        >
+                        <item.icon className="h-5 w-5" />
+                        <span>{item.label}</span>
+                        </SidebarMenuButton>
+                    </Link>
+                 </SidebarMenuItem>
+             ))}
           </SidebarMenu>
         </SidebarContent>
         <SidebarFooter>
