@@ -20,18 +20,22 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 
 export default function LoginPage() {
   const router = useRouter();
   const { toast } = useToast();
   const [role, setRole] = useState<string>("");
+  const [identity, setIdentity] = useState("");
+  const [password, setPassword] = useState("");
 
   const handleLogin = () => {
-    if (!role) {
+    if (!role || !identity || !password) {
       toast({
         variant: "destructive",
         title: "Login Failed",
-        description: "Please select a role to sign in.",
+        description: "Please fill in all fields to sign in.",
       });
       return;
     }
@@ -56,6 +60,25 @@ export default function LoginPage() {
         <CardContent>
           <div className="space-y-4">
             <div className="space-y-2">
+              <Label htmlFor="identity">Email or Phone Number</Label>
+              <Input
+                id="identity"
+                placeholder="john.doe@example.com"
+                value={identity}
+                onChange={(e) => setIdentity(e.target.value)}
+              />
+            </div>
+             <div className="space-y-2">
+              <Label htmlFor="password">Password</Label>
+              <Input
+                id="password"
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+              />
+            </div>
+            <div className="space-y-2">
+              <Label>Role</Label>
               <Select onValueChange={setRole} value={role}>
                 <SelectTrigger className="w-full">
                   <SelectValue placeholder="Select your role" />
