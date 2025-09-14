@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Calendar } from "@/components/ui/calendar";
 import {
   Card,
@@ -48,15 +48,19 @@ export default function HealthTrackingPage() {
     updateFormForDate(selectedDate);
   };
   
-  useState(() => {
+  useEffect(() => {
     updateFormForDate(date);
-  });
+  }, [date, stats]);
 
   const handleSaveLog = () => {
     if (!date) return;
+    
+    // In a real app, you'd get the patientId from the logged-in user session
+    const currentPatientId = "pat1";
 
     const newStat: HealthStat = {
       date: date.toISOString().split("T")[0],
+      patientId: currentPatientId, 
       symptoms,
       medicationTaken,
       notes,
@@ -65,7 +69,7 @@ export default function HealthTrackingPage() {
     };
 
     const existingIndex = stats.findIndex(
-      (s) => new Date(s.date).toDateString() === date.toDateString()
+      (s) => new Date(s.date).toDateString() === date.toDateString() && s.patientId === currentPatientId
     );
 
     let updatedStats;
@@ -85,6 +89,8 @@ export default function HealthTrackingPage() {
       description: `Your health log for ${date.toLocaleDateString()} has been saved.`,
     });
   };
+  
+  const loggedDates = stats.map(s => new Date(s.date));
 
   return (
     <div className="grid gap-8 md:grid-cols-3">
@@ -103,7 +109,7 @@ export default function HealthTrackingPage() {
               onSelect={handleDateSelect}
               className="rounded-md border"
               modifiers={{
-                logged: stats.map((s) => new Date(s.date)),
+                logged: loggedDates,
               }}
               modifiersStyles={{
                 logged: {

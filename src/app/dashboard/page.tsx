@@ -73,13 +73,18 @@ export default function DashboardPage() {
 
   useEffect(() => {
     if (appointments.length > 0) {
-      const nextAppointmentDate = new Date(appointments[0].date);
-      const today = new Date();
-      // To calculate the time difference of two dates
-      const timeDiff = nextAppointmentDate.getTime() - today.getTime();
-      // To calculate the no. of days between two dates
-      const dayDiff = Math.ceil(timeDiff / (1000 * 3600 * 24));
-      setNextAppointmentIn(dayDiff);
+      const upcomingAppointments = appointments
+        .map(a => ({...a, dateObj: new Date(a.date)}))
+        .filter(a => a.dateObj > new Date())
+        .sort((a, b) => a.dateObj.getTime() - b.dateObj.getTime());
+
+      if (upcomingAppointments.length > 0) {
+        const nextAppointmentDate = upcomingAppointments[0].dateObj;
+        const today = new Date();
+        const timeDiff = nextAppointmentDate.getTime() - today.getTime();
+        const dayDiff = Math.ceil(timeDiff / (1000 * 3600 * 24));
+        setNextAppointmentIn(dayDiff);
+      }
     }
   }, []);
 

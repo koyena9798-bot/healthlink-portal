@@ -26,7 +26,7 @@ import { MedicalDocument } from "@/lib/types";
 import { Download, FileText, Upload } from "lucide-react";
 
 export default function DocumentsPage() {
-  const [documents, setDocuments] = useState<MedicalDocument[]>(initialMedicalDocuments);
+  const [documents, setDocuments] = useState<MedicalDocument[]>(initialMedicalDocuments.slice(0, 8));
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [newDocumentTitle, setNewDocumentTitle] = useState("");
   const [selectedFile, setSelectedFile] = useState<File | null>(null);

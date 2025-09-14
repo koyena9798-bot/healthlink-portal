@@ -38,7 +38,7 @@ export default function MedicalHistoryPage() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {medicalRecords.map((record) => (
+            {medicalRecords.slice(0, 15).map((record) => (
               <TableRow key={record.id}>
                 <TableCell className="font-medium">
                   {new Date(record.date).toLocaleDateString()}

@@ -52,7 +52,7 @@ export default function AppointmentsPage() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {appointments.map((appointment) => (
+              {appointments.slice(0, 10).map((appointment) => (
                 <TableRow key={appointment.id}>
                   <TableCell className="font-medium">
                     {new Date(appointment.date).toLocaleDateString()}

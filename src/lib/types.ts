@@ -52,6 +52,7 @@ export type MedicalDocument = {
 
 export type HealthStat = {
   date: string;
+  patientId: string;
   symptoms?: string;
   notes?: string;
   medicationTaken?: boolean;

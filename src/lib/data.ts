@@ -11,6 +11,26 @@ import {
 
 // --- DATA GENERATION ---
 
+const firstNames = ["James", "Mary", "John", "Patricia", "Robert", "Jennifer", "Michael", "Linda", "William", "Elizabeth", "David", "Barbara", "Richard", "Susan", "Joseph", "Jessica", "Thomas", "Sarah", "Charles", "Karen", "Christopher", "Nancy", "Daniel", "Lisa", "Matthew", "Margaret", "Anthony", "Betty", "Donald", "Sandra", "Mark", "Ashley", "Paul", "Dorothy", "Steven", "Kimberly", "Andrew", "Emily", "Kenneth", "Donna", "Joshua", "Michelle", "Kevin", "Carol", "Brian", "Amanda", "George", "Melissa", "Edward", "Deborah", "Ronald", "Stephanie"];
+const lastNames = ["Smith", "Johnson", "Williams", "Brown", "Jones", "Garcia", "Miller", "Davis", "Rodriguez", "Martinez", "Hernandez", "Lopez", "Gonzalez", "Wilson", "Anderson", "Thomas", "Taylor", "Moore", "Jackson", "Martin", "Lee", "Perez", "Thompson", "White", "Harris", "Sanchez", "Clark", "Lewis", "Robinson", "Walker", "Young", "Allen", "King", "Wright", "Scott", "Torres", "Nguyen", "Hill", "Flores", "Green", "Adams", "Nelson", "Baker", "Hall", "Rivera", "Campbell", "Mitchell", "Carter", "Roberts", "Gomez"];
+const medicalSpecialties = ["Cardiologist", "Pediatrician", "Neurologist", "Dermatologist", "Oncologist", "Orthopedist"];
+const appointmentReasons = ["Quarterly Check-up", "Follow-up", "Annual Physical Exam", "New Symptom Consultation", "Medication Review"];
+const recordTypes: MedicalRecord['type'][] = ["Treatment", "Prescription", "Report"];
+const documentTypes: MedicalDocument['type'][] = ["Lab Report", "Scan", "Prescription"];
+
+const generateUniqueName = (usedNames: Set<string>): string => {
+  let name;
+  do {
+    const firstName = firstNames[Math.floor(Math.random() * firstNames.length)];
+    const lastName = lastNames[Math.floor(Math.random() * lastNames.length)];
+    name = `${firstName} ${lastName}`;
+  } while (usedNames.has(name));
+  usedNames.add(name);
+  return name;
+};
+
+const usedNames = new Set<string>();
+
 export const doctors: Doctor[] = [
   {
     id: "doc1",
@@ -25,16 +45,19 @@ export const doctors: Doctor[] = [
     avatarUrl: "https://picsum.photos/seed/doc2/100/100",
   },
 ];
+usedNames.add("Dr. Evelyn Reed");
+usedNames.add("Dr. Ben Carter");
+
 
 export const guardians: Guardian[] = Array.from({ length: 10 }, (_, i) => ({
     id: `guard${i + 1}`,
-    name: `Guardian ${i + 1}`,
+    name: generateUniqueName(usedNames),
     avatarUrl: `https://picsum.photos/seed/guard${i + 1}/100/100`,
 }));
 
 export const patients: Patient[] = Array.from({ length: 50 }, (_, i) => ({
   id: `pat${i + 1}`,
-  name: `Patient ${i + 1}`,
+  name: generateUniqueName(usedNames),
   age: Math.floor(Math.random() * 80) + 5,
   gender: i % 2 === 0 ? "Male" : "Female",
   avatarUrl: `https://picsum.photos/seed/pat${i + 1}/100/100`,
@@ -42,86 +65,69 @@ export const patients: Patient[] = Array.from({ length: 50 }, (_, i) => ({
 }));
 
 
-// --- MOCK DATA FOR A SINGLE PATIENT FOR DEMO PURPOSES ---
+// --- MOCK DATA GENERATION FOR ALL PATIENTS ---
 
-const DEMO_PATIENT_ID = 'pat1';
+const generatePastDate = (daysAgo: number): string => {
+    const date = new Date();
+    date.setDate(date.getDate() - daysAgo);
+    return date.toISOString();
+}
 
-export const appointments: Appointment[] = [
-  {
-    id: "appt1",
-    patientId: DEMO_PATIENT_ID,
-    date: "2024-08-05",
-    time: "10:00 AM",
-    doctor: doctors[0],
-    reason: "Quarterly Cardiology Check-up",
-  },
-  {
-    id: "appt2",
-    patientId: DEMO_PATIENT_ID,
-    date: "2024-08-12",
-    time: "02:30 PM",
-    doctor: doctors[1],
-    reason: "Pediatric Follow-up",
-  },
-  {
-    id: 'appt3',
-    patientId: DEMO_PATIENT_ID,
-    date: '2024-08-20',
-    time: '11:00 AM',
-    doctor: doctors[0],
-    reason: 'Annual Physical Exam',
-  },
-];
+export const appointments: Appointment[] = patients.flatMap(patient => 
+    Array.from({ length: Math.floor(Math.random() * 3) + 1 }, (_, i) => {
+        const date = new Date();
+        date.setDate(date.getDate() + (i * 10) + Math.floor(Math.random() * 10)); // Upcoming appointments
+        return {
+            id: `appt-${patient.id}-${i}`,
+            patientId: patient.id,
+            date: date.toISOString().split('T')[0],
+            time: `${Math.floor(Math.random() * 8) + 9}:00 AM`,
+            doctor: doctors[Math.floor(Math.random() * doctors.length)],
+            reason: appointmentReasons[Math.floor(Math.random() * appointmentReasons.length)],
+        }
+    })
+);
 
-export const medicalRecords: MedicalRecord[] = [
-  {
-    id: "rec1",
-    patientId: DEMO_PATIENT_ID,
-    date: "2024-05-15",
-    doctor: doctors[0],
-    type: "Treatment",
-    title: "Angioplasty Follow-up",
-    details:
-      "Patient recovering well post-procedure. Blood pressure is stable. Continue medication as prescribed.",
-  },
-  {
-    id: "rec2",
-    patientId: DEMO_PATIENT_ID,
-    date: "2024-05-15",
-    doctor: doctors[0],
-    type: "Prescription",
-    title: "Atorvastatin 20mg",
-    details: "Take one tablet daily at bedtime.",
-  },
-];
 
-export const medicalDocuments: MedicalDocument[] = [
-  {
-    id: "doc-rec1",
-    patientId: DEMO_PATIENT_ID,
-    title: "Echocardiogram Results",
-    type: "Lab Report",
-    uploadDate: "2024-03-20",
-    fileUrl: "#",
-  },
-];
+export const medicalRecords: MedicalRecord[] = patients.flatMap(patient => 
+    Array.from({ length: Math.floor(Math.random() * 5) + 2 }, (_, i) => ({
+        id: `rec-${patient.id}-${i}`,
+        patientId: patient.id,
+        date: generatePastDate(i * 30 + Math.floor(Math.random() * 20)),
+        doctor: doctors[Math.floor(Math.random() * doctors.length)],
+        type: recordTypes[Math.floor(Math.random() * recordTypes.length)],
+        title: `Record entry #${i + 1}`,
+        details: `Details for patient ${patient.name} for record #${i + 1}.`,
+    }))
+);
 
-export const healthStats: HealthStat[] = [
-  {
-    date: "2024-07-15",
-    symptoms: "Slight headache in the morning.",
-    medicationTaken: true,
-    bloodPressure: { systolic: 125, diastolic: 82 },
-    notes: "Felt better after taking a short walk.",
-  },
-  {
-    date: "2024-07-16",
-    symptoms: "None",
-    medicationTaken: true,
-    bloodPressure: { systolic: 122, diastolic: 80 },
-    notes: "Energy levels were good today."
-  },
-];
+export const medicalDocuments: MedicalDocument[] = patients.flatMap(patient => 
+    Array.from({ length: Math.floor(Math.random() * 4) }, (_, i) => ({
+        id: `doc-${patient.id}-${i}`,
+        patientId: patient.id,
+        title: `${documentTypes[i % documentTypes.length]} for ${patient.name}`,
+        type: documentTypes[i % documentTypes.length],
+        uploadDate: generatePastDate(i * 60 + Math.floor(Math.random() * 30)),
+        fileUrl: "#",
+    }))
+);
+
+export const healthStats: HealthStat[] = patients.flatMap(patient => 
+    Array.from({ length: 15 }, (_, i) => ({
+        date: generatePastDate(i).split('T')[0],
+        patientId: patient.id,
+        symptoms: Math.random() > 0.5 ? "Slight headache" : "None",
+        medicationTaken: Math.random() > 0.3,
+        bloodPressure: { 
+            systolic: 110 + Math.floor(Math.random() * 20),
+            diastolic: 70 + Math.floor(Math.random() * 15)
+        },
+        notes: `Notes for day ${i+1}.`,
+    }))
+);
+
+
+// --- MOCK DATA FOR CHARTS (Aggregated/Sampled) ---
 
 export const healthTrendsData = [
   { date: "Jul 1", systolic: 125, diastolic: 81 },
