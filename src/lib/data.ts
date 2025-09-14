@@ -126,39 +126,4 @@ export const healthStats: HealthStat[] = patients.flatMap(patient =>
     }))
 );
 
-
-// --- MOCK DATA FOR CHARTS (Aggregated/Sampled) ---
-
-export const dailyImprovementStats: DailyImprovementStat[] = [
-  { date: 'Jun 21', mood: 7, energy: 6 },
-  { date: 'Jun 22', mood: 6, energy: 5 },
-  { date: 'Jun 23', mood: 8, energy: 7 },
-  { date: 'Jun 24', mood: 7, energy: 8 },
-  { date: 'Jun 25', mood: 9, energy: 8 },
-  { date: 'Jun 26', mood: 8, energy: 7 },
-  { date: 'Jun 27', mood: 7, energy: 6 },
-  { date: 'Jun 28', mood: 6, energy: 5 },
-  { date: 'Jun 30', mood: 7, energy: 8 },
-  { date: 'Jul 1', mood: 9, energy: 8 },
-  { date: 'Jul 2', mood: 8, energy: 7 },
-  { date: 'Jul 3', mood: 7, energy: 6 },
-  { date: 'Jul 4', mood: 6, energy: 5 },
-  { date: 'Jul 5', mood: 8, energy: 7 },
-  { date: 'Jul 6', mood: 7, energy: 8 },
-  { date: 'Jul 7', mood: 9, energy: 8 },
-  { date: 'Jul 8', mood: 8, energy: 7 },
-  { date: 'Jul 9', mood: 7, energy: 6 },
-  { date: 'Jul 10', mood: 6, energy: 5 },
-  { date: 'Jul 11', mood: 8, energy: 7 },
-  { date: 'Jul 12', mood: 7, energy: 8 },
-  { date: 'Jul 13', mood: 9, energy: 8 },
-  { date: 'Jul 14', mood: 8, energy: 7 },
-  { date: 'Jul 15', mood: 7, energy: 6 },
-  { date: 'Jul 16', mood: 6, energy: 5 },
-  { date: 'Jul 17', mood: 8, energy: 7 },
-  { date: 'Jul 18', mood: 7, energy: 8 },
-  { date: 'Jul 19', mood: 9, energy: 8 },
-  { date: 'Jul 20', mood: 8, energy: 7 },
-];
-
     

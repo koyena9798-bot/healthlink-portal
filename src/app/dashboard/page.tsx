@@ -43,7 +43,7 @@ import {
   ChartTooltipContent,
 } from "@/components/ui/chart";
 
-import { appointments, dailyImprovementStats, healthStats, medicalRecords } from "@/lib/data";
+import { appointments, healthStats, medicalRecords } from "@/lib/data";
 import { useEffect, useState } from "react";
 import { HealthStat } from "@/lib/types";
 
@@ -73,14 +73,30 @@ const generateHealthTrendsData = () => {
     return data;
 };
 
+const generateImprovementData = () => {
+    const data = [];
+    for (let i = 30; i > 0; i--) {
+        const date = new Date();
+        date.setDate(date.getDate() - i);
+        data.push({
+            date: date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
+            mood: Math.floor(Math.random() * 5) + 5, // Random mood between 5 and 9
+            energy: Math.floor(Math.random() * 5) + 4, // Random energy between 4 and 8
+        });
+    }
+    return data;
+};
+
 
 export default function DashboardPage() {
   const [healthTrendsData, setHealthTrendsData] = useState<any[]>([]);
+  const [dailyImprovementStats, setDailyImprovementStats] = useState<any[]>([]);
   const [latestHealthStats, setLatestHealthStats] = useState<HealthStat | null>(null);
   const [recentActivityCount, setRecentActivityCount] = useState(0);
 
   useEffect(() => {
     setHealthTrendsData(generateHealthTrendsData());
+    setDailyImprovementStats(generateImprovementData());
     
     // In a real app, this would be filtered by the active patient ID
     const sortedStats = [...healthStats].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
@@ -310,3 +326,5 @@ export default function DashboardPage() {
     </div>
   );
 }
+
+    
