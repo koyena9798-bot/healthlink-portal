@@ -18,9 +18,9 @@ import {
   medicalRecords,
 } from "@/lib/data";
 import { Patient, UserRole } from "@/lib/types";
+import type { SummarizeAtRiskPatientsOutput } from "@/lib/types";
 import { ArrowRight, ShieldAlert, Sparkles, Loader } from "lucide-react";
 import { summarizeAtRiskPatients } from "@/ai/flows/summarize-at-risk-patients";
-import type { SummarizeAtRiskPatientsOutput } from "@/ai/flows/summarize-at-risk-patients";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Skeleton } from "@/components/ui/skeleton";
 

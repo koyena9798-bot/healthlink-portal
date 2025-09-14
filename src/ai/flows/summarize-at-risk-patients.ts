@@ -8,54 +8,12 @@
  */
 
 import { ai } from '@/ai/genkit';
-import { z } from 'genkit';
-import type { Patient, HealthStat, MedicalRecord } from '@/lib/types';
-
-// Define the structure for a single patient's data passed to the AI
-const PatientDataSchema = z.object({
-  id: z.string(),
-  name: z.string(),
-  age: z.number(),
-  gender: z.string(),
-  healthStats: z.array(z.object({
-    date: z.string(),
-    symptoms: z.string().optional(),
-    medicationTaken: z.boolean().optional(),
-    bloodPressure: z.object({ systolic: z.number(), diastolic: z.number() }).optional(),
-    temperature: z.number().optional(),
-    bloodSugar: z.number().optional(),
-  })),
-  medicalRecords: z.array(z.object({
-    date: z.string(),
-    type: z.string(),
-    title: z.string(),
-    details: z.string(),
-  })),
-});
-
-export const SummarizeAtRiskPatientsInputSchema = z.object({
-  patients: z.array(PatientDataSchema).describe("An array of patient data objects."),
-  patientCount: z.number().describe("The number of patients to analyze."),
-});
-export type SummarizeAtRiskPatientsInput = z.infer<typeof SummarizeAtRiskPatientsInputSchema>;
-
-export const SummarizeAtRiskPatientsOutputSchema = z.object({
-  atRiskPatients: z
-    .array(
-      z.object({
-        patientId: z.string().describe('The ID of the at-risk patient.'),
-        name: z.string().describe("The patient's name."),
-        summary: z
-          .string()
-          .describe(
-            'A concise, one-sentence summary of why the patient is considered at-risk.'
-          ),
-      })
-    )
-    .describe('A list of patients identified as needing attention.'),
-});
-export type SummarizeAtRiskPatientsOutput = z.infer<typeof SummarizeAtRiskPatientsOutputSchema>;
-
+import {
+  SummarizeAtRiskPatientsInputSchema,
+  SummarizeAtRiskPatientsOutputSchema,
+  type SummarizeAtRiskPatientsInput,
+  type SummarizeAtRiskPatientsOutput,
+} from '@/lib/types';
 
 export async function summarizeAtRiskPatients(input: SummarizeAtRiskPatientsInput): Promise<SummarizeAtRiskPatientsOutput> {
   return summarizeAtRiskPatientsFlow(input);
