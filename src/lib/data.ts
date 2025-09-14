@@ -155,7 +155,6 @@ export const dailyImprovementStats: DailyImprovementStat[] = [
   { date: 'Jun 26', mood: 8, energy: 7 },
   { date: 'Jun 27', mood: 7, energy: 6 },
   { date: 'Jun 28', mood: 6, energy: 5 },
-  { date: 'Jun 29', mood: 8, energy: 7 },
   { date: 'Jun 30', mood: 7, energy: 8 },
   { date: 'Jul 1', mood: 9, energy: 8 },
   { date: 'Jul 2', mood: 8, energy: 7 },
