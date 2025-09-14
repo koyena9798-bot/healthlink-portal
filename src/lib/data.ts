@@ -26,6 +26,18 @@ export const doctors: Doctor[] = [
     specialty: "Neurologist",
     avatarUrl: "https://picsum.photos/seed/doc3/100/100",
   },
+  {
+    id: 'doc4',
+    name: 'Dr. Samuel Jones',
+    specialty: 'Dermatologist',
+    avatarUrl: 'https://picsum.photos/seed/doc4/100/100',
+  },
+  {
+    id: 'doc5',
+    name: 'Dr. Megan Taylor',
+    specialty: 'General Practitioner',
+    avatarUrl: 'https://picsum.photos/seed/doc5/100/100',
+  }
 ];
 
 export const patients: Patient[] = [
@@ -49,6 +61,55 @@ export const patients: Patient[] = [
     age: 68,
     gender: "Male",
     avatarUrl: "https://picsum.photos/seed/pat3/100/100",
+  },
+  {
+    id: 'pat4',
+    name: 'Emily White',
+    age: 32,
+    gender: 'Female',
+    avatarUrl: 'https://picsum.photos/seed/pat4/100/100',
+  },
+  {
+    id: 'pat5',
+    name: 'Michael Brown',
+    age: 55,
+    gender: 'Male',
+    avatarUrl: 'https://picsum.photos/seed/pat5/100/100',
+  },
+  {
+    id: 'pat6',
+    name: 'Jessica Davis',
+    age: 28,
+    gender: 'Female',
+    avatarUrl: 'https://picsum.photos/seed/pat6/100/100',
+  },
+  {
+    id: 'pat7',
+    name: 'David Wilson',
+    age: 72,
+    gender: 'Male',
+    avatarUrl: 'https://picsum.photos/seed/pat7/100/100',
+  },
+  {
+    id: 'pat8',
+    name: 'Sophia Martinez',
+    age: 12,
+    gender: 'Female',
+    avatarUrl: 'https://picsum.photos/seed/pat8/100/100',
+  },
+  {
+    id: 'pat9',
+    name: 'Daniel Anderson',
+    age: 41,
+    gender: 'Male',
+    avatarUrl: 'https://picsum.photos/seed/pat9/100/100',
+  },
+  {
+    id: 'pat10',
+    name: 'Linda Thomas',
+    age: 61,
+    gender: 'Female',
+    avatarUrl: 'https://picsum.photos/seed/pat10/100/100',
   },
 ];
 
@@ -91,6 +152,69 @@ export const medicalRecords: MedicalRecord[] = [
     details: "No significant changes observed since the last scan.",
     remarks: "Continue monitoring for any new symptoms. Follow-up in 6 months.",
   },
+  {
+    id: 'rec5',
+    patientId: 'pat4',
+    date: '2024-06-01',
+    doctor: doctors[3],
+    type: 'Treatment',
+    title: 'Acne Treatment',
+    details: 'Prescribed topical cream and advised on skin care routine.',
+  },
+  {
+    id: 'rec6',
+    patientId: 'pat5',
+    date: '2024-06-05',
+    doctor: doctors[4],
+    type: 'Prescription',
+    title: 'Metformin 500mg',
+    details: 'For Type 2 Diabetes management. Take twice daily.',
+  },
+  {
+    id: 'rec7',
+    patientId: 'pat6',
+    date: '2024-06-10',
+    doctor: doctors[4],
+    type: 'Report',
+    title: 'Blood Test Results',
+    details: 'Cholesterol levels are slightly elevated. Diet change recommended.',
+  },
+  {
+    id: 'rec8',
+    patientId: 'pat7',
+    date: '2024-06-12',
+    doctor: doctors[0],
+    type: 'Treatment',
+    title: 'Pacemaker Check',
+    details: 'Device functioning correctly. Battery life at 85%.',
+  },
+  {
+    id: 'rec9',
+    patientId: 'pat8',
+    date: '2024-06-18',
+    doctor: doctors[1],
+    type: 'Treatment',
+    title: 'Asthma consultation',
+    details: 'Patient reports mild wheezing. Prescribed new inhaler.',
+  },
+  {
+    id: 'rec10',
+    patientId: 'pat9',
+    date: '2024-06-20',
+    doctor: doctors[4],
+    type: 'Prescription',
+    title: 'Lisinopril 10mg',
+    details: 'For hypertension management. Monitor blood pressure weekly.',
+  },
+  {
+    id: 'rec11',
+    patientId: 'pat10',
+    date: '2024-06-25',
+    doctor: doctors[2],
+    type: 'Report',
+    title: 'EEG Results',
+    details: 'Normal brain activity. No seizure activity detected.',
+  },
 ];
 
 export const medicalDocuments: MedicalDocument[] = [
@@ -118,6 +242,22 @@ export const medicalDocuments: MedicalDocument[] = [
     uploadDate: "2024-04-11",
     fileUrl: "#",
   },
+  {
+    id: 'doc-rec4',
+    patientId: 'pat4',
+    title: 'Skin Biopsy Report',
+    type: 'Lab Report',
+    uploadDate: '2024-06-02',
+    fileUrl: '#',
+  },
+  {
+    id: 'doc-rec5',
+    patientId: 'pat6',
+    title: 'Full Blood Panel',
+    type: 'Lab Report',
+    uploadDate: '2024-06-11',
+    fileUrl: '#',
+  },
 ];
 
 export const healthStats: HealthStat[] = [
@@ -139,6 +279,17 @@ export const healthStats: HealthStat[] = [
     medicationTaken: false,
     bloodPressure: { systolic: 128, diastolic: 85 },
   },
+  {
+    date: '2024-07-18',
+    symptoms: 'Feeling great',
+    medicationTaken: true,
+    bloodPressure: {systolic: 120, diastolic: 78},
+  },
+  {
+    date: '2024-07-19',
+    symptoms: 'Knee pain after jogging.',
+    medicationTaken: false,
+  },
 ];
 
 export const appointments: Appointment[] = [
@@ -156,9 +307,34 @@ export const appointments: Appointment[] = [
     doctor: doctors[2],
     reason: "Neurology Follow-up",
   },
+  {
+    id: 'appt3',
+    date: '2024-08-20',
+    time: '11:00 AM',
+    doctor: doctors[4],
+    reason: 'Annual Physical Exam',
+  },
+  {
+    id: 'appt4',
+    date: '2024-09-01',
+    time: '09:00 AM',
+    doctor: doctors[3],
+    reason: 'Follow-up on skin condition',
+  },
 ];
 
 export const healthTrendsData = [
+  { date: "Jul 1", systolic: 125, diastolic: 81 },
+  { date: "Jul 2", systolic: 126, diastolic: 82 },
+  { date: "Jul 3", systolic: 124, diastolic: 80 },
+  { date: "Jul 4", systolic: 122, diastolic: 79 },
+  { date: "Jul 5", systolic: 123, diastolic: 80 },
+  { date: "Jul 6", systolic: 125, diastolic: 81 },
+  { date: "Jul 7", systolic: 128, diastolic: 84 },
+  { date: "Jul 8", systolic: 127, diastolic: 83 },
+  { date: "Jul 9", systolic: 125, diastolic: 82 },
+  { date: "Jul 10", systolic: 124, diastolic: 81 },
+  { date: "Jul 11", systolic: 123, diastolic: 80 },
   { date: "Jul 12", systolic: 120, diastolic: 80 },
   { date: "Jul 13", systolic: 122, diastolic: 78 },
   { date: "Jul 14", systolic: 118, diastolic: 79 },
@@ -166,4 +342,6 @@ export const healthTrendsData = [
   { date: "Jul 16", systolic: 122, diastolic: 80 },
   { date: "Jul 17", systolic: 128, diastolic: 85 },
   { date: "Jul 18", systolic: 126, diastolic: 83 },
+  { date: "Jul 19", systolic: 125, diastolic: 81 },
+  { date: "Jul 20", systolic: 124, diastolic: 80 },
 ];

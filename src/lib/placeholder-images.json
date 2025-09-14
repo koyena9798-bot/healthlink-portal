@@ -20,6 +20,18 @@
       "imageHint": "doctor portrait"
     },
     {
+      "id": "doc4",
+      "description": "Avatar for Dr. Samuel Jones",
+      "imageUrl": "https://picsum.photos/seed/doc4/100/100",
+      "imageHint": "doctor portrait"
+    },
+    {
+      "id": "doc5",
+      "description": "Avatar for Dr. Megan Taylor",
+      "imageUrl": "https://picsum.photos/seed/doc5/100/100",
+      "imageHint": "doctor portrait"
+    },
+    {
       "id": "pat1",
       "description": "Avatar for Alex Johnson",
       "imageUrl": "https://picsum.photos/seed/pat1/100/100",
@@ -36,6 +48,48 @@
       "description": "Avatar for James Smith",
       "imageUrl": "https://picsum.photos/seed/pat3/100/100",
       "imageHint": "older man"
+    },
+    {
+      "id": "pat4",
+      "description": "Avatar for Emily White",
+      "imageUrl": "https://picsum.photos/seed/pat4/100/100",
+      "imageHint": "woman smiling"
+    },
+    {
+      "id": "pat5",
+      "description": "Avatar for Michael Brown",
+      "imageUrl": "https://picsum.photos/seed/pat5/100/100",
+      "imageHint": "man portrait"
+    },
+    {
+      "id": "pat6",
+      "description": "Avatar for Jessica Davis",
+      "imageUrl": "https://picsum.photos/seed/pat6/100/100",
+      "imageHint": "woman portrait"
+    },
+    {
+      "id": "pat7",
+      "description": "Avatar for David Wilson",
+      "imageUrl": "https://picsum.photos/seed/pat7/100/100",
+      "imageHint": "older man smiling"
+    },
+    {
+      "id": "pat8",
+      "description": "Avatar for Sophia Martinez",
+      "imageUrl": "https://picsum.photos/seed/pat8/100/100",
+      "imageHint": "child portrait"
+    },
+    {
+      "id": "pat9",
+      "description": "Avatar for Daniel Anderson",
+      "imageUrl": "https://picsum.photos/seed/pat9/100/100",
+      "imageHint": "man smiling"
+    },
+    {
+      "id": "pat10",
+      "description": "Avatar for Linda Thomas",
+      "imageUrl": "https://picsum.photos/seed/pat10/100/100",
+      "imageHint": "older woman"
     }
   ]
 }
