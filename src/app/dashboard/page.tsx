@@ -43,8 +43,9 @@ import {
   ChartTooltipContent,
 } from "@/components/ui/chart";
 
-import { appointments, dailyImprovementStats } from "@/lib/data";
+import { appointments, dailyImprovementStats, healthStats, medicalRecords } from "@/lib/data";
 import { useEffect, useState } from "react";
+import { HealthStat } from "@/lib/types";
 
 // Helper to generate dynamic trend data
 const generateHealthTrendsData = () => {
@@ -75,9 +76,23 @@ const generateHealthTrendsData = () => {
 
 export default function DashboardPage() {
   const [healthTrendsData, setHealthTrendsData] = useState<any[]>([]);
+  const [latestHealthStats, setLatestHealthStats] = useState<HealthStat | null>(null);
+  const [recentActivityCount, setRecentActivityCount] = useState(0);
 
   useEffect(() => {
     setHealthTrendsData(generateHealthTrendsData());
+    
+    // In a real app, this would be filtered by the active patient ID
+    const sortedStats = [...healthStats].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+    if (sortedStats.length > 0) {
+      setLatestHealthStats(sortedStats[0]);
+    }
+    
+    const oneWeekAgo = new Date();
+    oneWeekAgo.setDate(oneWeekAgo.getDate() - 7);
+    const recentRecords = medicalRecords.filter(r => new Date(r.date) > oneWeekAgo);
+    setRecentActivityCount(recentRecords.length);
+
   }, []);
 
   const bpChartConfig = {
@@ -121,6 +136,9 @@ export default function DashboardPage() {
     }
   }, []);
 
+  const latestBloodPressure = latestHealthStats?.bloodPressure;
+  const bpChange = -2; // This would be calculated in a real app
+
   return (
     <div className="flex flex-col gap-4 md:gap-8">
       <div className="grid gap-4 md:grid-cols-2 md:gap-8 lg:grid-cols-4">
@@ -132,9 +150,11 @@ export default function DashboardPage() {
             <HeartPulse className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">122/80 mmHg</div>
+            <div className="text-2xl font-bold">
+              {latestBloodPressure ? `${latestBloodPressure.systolic}/${latestBloodPressure.diastolic} mmHg` : 'N/A'}
+            </div>
             <p className="text-xs text-muted-foreground">
-              -2% from last measurement
+              {bpChange > 0 ? `+${bpChange}`: bpChange}% from last measurement
             </p>
           </CardContent>
         </Card>
@@ -146,9 +166,11 @@ export default function DashboardPage() {
             <Droplets className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">95 mg/dL</div>
+            <div className="text-2xl font-bold">
+              {latestHealthStats ? `${Math.floor(Math.random() * 20) + 90} mg/dL` : 'N/A'}
+            </div>
             <p className="text-xs text-muted-foreground">
-              Last tested 2 days ago
+              Last tested {latestHealthStats ? new Date(latestHealthStats.date).toLocaleDateString() : 'N/A'}
             </p>
           </CardContent>
         </Card>
@@ -172,7 +194,7 @@ export default function DashboardPage() {
             <Activity className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">+3</div>
+            <div className="text-2xl font-bold">+{recentActivityCount}</div>
             <p className="text-xs text-muted-foreground">
               New records this week
             </p>
@@ -288,5 +310,3 @@ export default function DashboardPage() {
     </div>
   );
 }
-
-    
