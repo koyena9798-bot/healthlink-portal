@@ -159,36 +159,36 @@ export default function HealthTrackingPage() {
 
             <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                    <Label htmlFor="temperature" className="text-sm">Temperature (°F)</Label>
+                    <Label htmlFor="temperature" className="text-sm font-medium">Temperature (°F)</Label>
                     <Input id="temperature" type="number" placeholder="98.6" value={temperature} onChange={e => setTemperature(e.target.value)} />
                 </div>
                 <div className="space-y-2">
-                    <Label htmlFor="bloodSugar" className="text-sm">Blood Sugar (mg/dL)</Label>
+                    <Label htmlFor="bloodSugar" className="text-sm font-medium">Blood Sugar (mg/dL)</Label>
                     <Input id="bloodSugar" type="number" placeholder="100" value={bloodSugar} onChange={e => setBloodSugar(e.target.value)} />
                 </div>
             </div>
 
-            <div className="space-y-4">
+            <div className="space-y-3">
               <Label>Blood Pressure</Label>
               <div className="flex gap-4">
-                <div className="space-y-2">
+                <div className="flex-1 space-y-2">
                     <Label htmlFor="systolic" className="text-xs text-muted-foreground">Systolic</Label>
                     <Input id="systolic" type="number" placeholder="120" value={systolic} onChange={e => setSystolic(e.target.value)} />
                 </div>
-                <div className="space-y-2">
+                <div className="flex-1 space-y-2">
                     <Label htmlFor="diastolic" className="text-xs text-muted-foreground">Diastolic</Label>
                     <Input id="diastolic" type="number" placeholder="80" value={diastolic} onChange={e => setDiastolic(e.target.value)} />
                 </div>
               </div>
             </div>
 
-            <div className="flex items-center space-x-2">
+            <div className="flex items-center space-x-2 pt-2">
               <Checkbox
                 id="medication"
                 checked={medicationTaken}
                 onCheckedChange={(checked) => setMedicationTaken(!!checked)}
               />
-              <Label htmlFor="medication">
+              <Label htmlFor="medication" className="font-medium">
                 Took prescribed medication
               </Label>
             </div>
