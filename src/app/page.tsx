@@ -66,7 +66,7 @@ export default function LoginPage() {
   return (
     <main className="w-full lg:grid lg:min-h-screen lg:grid-cols-2">
       <div className="flex items-center justify-center p-6 sm:p-12 lg:p-8">
-        <Card className="w-full max-w-md border-0 shadow-none sm:border sm:shadow-sm animate-in fade-in-0 slide-in-from-bottom-12 duration-500">
+        <Card className="w-full max-w-md border-0 bg-transparent shadow-none sm:border sm:shadow-sm animate-in fade-in-0 slide-in-from-bottom-12 duration-500">
           <CardHeader className="text-center">
             <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-primary text-primary-foreground">
               <Stethoscope className="h-8 w-8" />
