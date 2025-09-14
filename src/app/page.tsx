@@ -22,6 +22,7 @@ import {
 import { useToast } from "@/hooks/use-toast";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import type { UserRole } from "@/lib/types";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -43,10 +44,10 @@ export default function LoginPage() {
     router.push("/dashboard");
   };
   
-  const handleHintClick = () => {
+  const handleHintClick = (testRole: UserRole) => {
+    if (!testRole) return;
     const testEmail = 'test@test.com';
     const testPassword = 'password';
-    const testRole = 'patient';
 
     setIdentity(testEmail);
     setPassword(testPassword);
@@ -71,12 +72,12 @@ export default function LoginPage() {
           </CardTitle>
           <CardDescription>
             Your centralized health information hub. <br />
-            <span
-              className="cursor-pointer text-primary underline"
-              onClick={handleHintClick}
-            >
-              For testing, use email `test@test.com` and password `password`.
-            </span>
+            <div className="text-xs mt-2">
+                For testing, click to log in as a:
+                <span className="cursor-pointer text-primary underline ml-1" onClick={() => handleHintClick('patient')}>Patient</span>,
+                <span className="cursor-pointer text-primary underline ml-1" onClick={() => handleHintClick('guardian')}>Guardian</span>,
+                <span className="cursor-pointer text-primary underline ml-1" onClick={() => handleHintClick('doctor')}>Doctor</span>.
+            </div>
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -95,6 +96,7 @@ export default function LoginPage() {
               <Input
                 id="password"
                 type="password"
+                placeholder="••••••••"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
               />
