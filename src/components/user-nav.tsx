@@ -45,11 +45,24 @@ const generateUserProfiles = () => {
     const guardianEmail = 'dana.scully@example.com';
     profiles[guardianEmail] = { id: 'guard1', name: 'Dana Scully', email: guardianEmail, avatarUrl: 'https://picsum.photos/seed/guard1/100/100', role: 'guardian' };
     
-    // Add default test users
-    profiles['test@test.com'] = profiles[`${patients[0].name.split(' ').join('.').toLowerCase()}@example.com`];
-    profiles['alex.j@email.com'] = profiles[`${patients[0].name.split(' ').join('.').toLowerCase()}@example.com`];
-    profiles['e.reed@clinic.com'] = profiles[`${doctors[0].name.split(' ').join('.').toLowerCase()}@example.com`];
-
+    // Add default test users for hints
+    profiles['alex.johnson@example.com'] = {
+        id: "pat1",
+        name: "Alex Johnson",
+        age: 45,
+        gender: "Male",
+        avatarUrl: "https://picsum.photos/seed/pat1/100/100",
+        role: "patient",
+        email: "alex.johnson@example.com",
+    };
+     profiles['dr.evelyn.reed@example.com'] = {
+        id: "doc1",
+        name: "Dr. Evelyn Reed",
+        specialty: "Cardiologist",
+        avatarUrl: "https://picsum.photos/seed/doc1/100/100",
+        role: "doctor",
+        email: "dr.evelyn.reed@example.com",
+    };
 
     return profiles;
 }
@@ -61,23 +74,18 @@ export function UserNav() {
   const [user, setUser] = useState<User | null>(null);
 
   useEffect(() => {
-    const role = localStorage.getItem("userRole") as UserRole;
     const userId = localStorage.getItem("userId") as string;
     
     let userToSet = null;
 
     if (userId && userProfiles[userId]) {
         userToSet = userProfiles[userId];
-    } else if (role && !userId) {
-      // Fallback for previous login method
-      if (role === 'patient') userToSet = userProfiles[`${patients[0].name.split(' ').join('.').toLowerCase()}@example.com`];
-      if (role === 'doctor') userToSet = userProfiles[`${doctors[0].name.split(' ').join('.').toLowerCase()}@example.com`];
-      if (role === 'guardian') userToSet = userProfiles['dana.scully@example.com'];
-    }
+    } 
     
     if (userToSet) {
         setUser(userToSet);
     } else {
+      // Fallback to prevent staying on a page without a valid user
       router.push('/');
     }
   }, [router]);

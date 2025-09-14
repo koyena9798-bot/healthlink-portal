@@ -47,20 +47,17 @@ export default function LoginPage() {
     router.push("/dashboard");
   };
 
-  const handleHintClick = (testRole: UserRole, userId?: string) => {
-    if (!testRole) return;
-    
-    const testEmail = userId ? `${userId.split(' ').join('.').toLowerCase()}@example.com` : 'test@test.com';
+  const handleHintClick = (testRole: UserRole, userId: string) => {
     const testPassword = 'password';
 
-    setIdentity(testEmail);
+    setIdentity(userId);
     setPassword(testPassword);
-    setRole(testRole);
+    setRole(testRole as string);
     
     // Use a timeout to allow state to update before logging in
     setTimeout(() => {
-        localStorage.setItem("userRole", testRole);
-        localStorage.setItem("userId", testEmail);
+        localStorage.setItem("userRole", testRole as string);
+        localStorage.setItem("userId", userId);
         router.push("/dashboard");
     }, 100);
   };
@@ -79,9 +76,9 @@ export default function LoginPage() {
             Your centralized health information hub. <br />
             <div className="text-xs mt-2">
                 For testing, click to log in as a:
-                <span className="cursor-pointer text-primary underline ml-1" onClick={() => handleHintClick('patient', 'Alex Johnson')}>Patient</span>,
-                <span className="cursor-pointer text-primary underline ml-1" onClick={() => handleHintClick('guardian', 'Dana Scully')}>Guardian</span>,
-                <span className="cursor-pointer text-primary underline ml-1" onClick={() => handleHintClick('doctor', 'Dr. Evelyn Reed')}>Doctor</span>.
+                <span className="cursor-pointer text-primary underline ml-1" onClick={() => handleHintClick('patient', 'alex.johnson@example.com')}>Patient</span>,
+                <span className="cursor-pointer text-primary underline ml-1" onClick={() => handleHintClick('guardian', 'dana.scully@example.com')}>Guardian</span>,
+                <span className="cursor-pointer text-primary underline ml-1" onClick={() => handleHintClick('doctor', 'dr.evelyn.reed@example.com')}>Doctor</span>.
             </div>
           </CardDescription>
         </CardHeader>
