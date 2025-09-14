@@ -122,8 +122,8 @@ export const healthStats: HealthStat[] = patients.flatMap(patient =>
             systolic: 110 + Math.floor(Math.random() * 20),
             diastolic: 70 + Math.floor(Math.random() * 15)
         },
+        temperature: parseFloat((97 + Math.random() * 3).toFixed(1)), // 97.0 to 100.0
+        bloodSugar: 80 + Math.floor(Math.random() * 60), // 80 to 140 mg/dL
         notes: `Notes for day ${i+1}.`,
     }))
 );
-
-    

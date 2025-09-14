@@ -28,6 +28,9 @@ export default function HealthTrackingPage() {
   const [notes, setNotes] = useState("");
   const [systolic, setSystolic] = useState<number | string>("");
   const [diastolic, setDiastolic] = useState<number | string>("");
+  const [temperature, setTemperature] = useState<number | string>("");
+  const [bloodSugar, setBloodSugar] = useState<number | string>("");
+
 
   const selectedDayStats = stats.find(
     (s) => new Date(s.date).toDateString() === (date || new Date()).toDateString()
@@ -45,6 +48,8 @@ export default function HealthTrackingPage() {
     setNotes(statsForDay?.notes || "");
     setSystolic(statsForDay?.bloodPressure?.systolic || "");
     setDiastolic(statsForDay?.bloodPressure?.diastolic || "");
+    setTemperature(statsForDay?.temperature || "");
+    setBloodSugar(statsForDay?.bloodSugar || "");
   };
 
   const handleDateSelect = (selectedDate: Date | undefined) => {
@@ -72,6 +77,8 @@ export default function HealthTrackingPage() {
         (systolic && diastolic) 
         ? { systolic: Number(systolic), diastolic: Number(diastolic) }
         : undefined,
+      temperature: temperature ? Number(temperature) : undefined,
+      bloodSugar: bloodSugar ? Number(bloodSugar) : undefined,
     };
 
     const existingIndex = stats.findIndex(
@@ -148,6 +155,17 @@ export default function HealthTrackingPage() {
                 value={symptoms}
                 onChange={(e) => setSymptoms(e.target.value)}
               />
+            </div>
+
+            <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                    <Label htmlFor="temperature" className="text-sm">Temperature (°F)</Label>
+                    <Input id="temperature" type="number" placeholder="98.6" value={temperature} onChange={e => setTemperature(e.target.value)} />
+                </div>
+                <div className="space-y-2">
+                    <Label htmlFor="bloodSugar" className="text-sm">Blood Sugar (mg/dL)</Label>
+                    <Input id="bloodSugar" type="number" placeholder="100" value={bloodSugar} onChange={e => setBloodSugar(e.target.value)} />
+                </div>
             </div>
 
             <div className="space-y-4">

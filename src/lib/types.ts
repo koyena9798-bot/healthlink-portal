@@ -60,6 +60,8 @@ export type HealthStat = {
     systolic: number;
     diastolic: number;
   };
+  temperature?: number;
+  bloodSugar?: number;
 };
 
 export type Appointment = {
