@@ -12,6 +12,8 @@ import {
   Bar,
   BarChart,
   CartesianGrid,
+  Line,
+  LineChart,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -41,11 +43,11 @@ import {
   ChartTooltipContent,
 } from "@/components/ui/chart";
 
-import { appointments, healthTrendsData, medicalRecords } from "@/lib/data";
+import { appointments, healthTrendsData, dailyImprovementStats } from "@/lib/data";
 import { useEffect, useState } from "react";
 
 export default function DashboardPage() {
-  const chartConfig = {
+  const bpChartConfig = {
     systolic: {
       label: "Systolic",
       color: "hsl(var(--primary))",
@@ -53,6 +55,17 @@ export default function DashboardPage() {
     diastolic: {
       label: "Diastolic",
       color: "hsl(var(--accent))",
+    },
+  };
+
+  const improvementChartConfig = {
+    mood: {
+      label: "Mood",
+      color: "hsl(var(--chart-1))",
+    },
+    energy: {
+      label: "Energy",
+      color: "hsl(var(--chart-2))",
     },
   };
 
@@ -137,7 +150,7 @@ export default function DashboardPage() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <ChartContainer config={chartConfig} className="h-64 w-full">
+            <ChartContainer config={bpChartConfig} className="h-64 w-full">
               <ResponsiveContainer>
                 <BarChart data={healthTrendsData}>
                   <CartesianGrid vertical={false} />
@@ -204,6 +217,36 @@ export default function DashboardPage() {
           </CardContent>
         </Card>
       </div>
+       <Card>
+          <CardHeader>
+            <CardTitle>Daily Improvement Stats</CardTitle>
+            <CardDescription>
+              Mood and energy levels over the last month. (1-10 scale)
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <ChartContainer config={improvementChartConfig} className="h-64 w-full">
+              <ResponsiveContainer>
+                <LineChart
+                  data={dailyImprovementStats}
+                  margin={{
+                    top: 5,
+                    right: 20,
+                    left: -10,
+                    bottom: 5,
+                  }}
+                >
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} />
+                  <XAxis dataKey="date" tickLine={false} axisLine={false} tickMargin={10} interval={3} />
+                  <YAxis tickLine={false} axisLine={false} tickMargin={10} domain={[0, 10]}/>
+                  <Tooltip content={<ChartTooltipContent />} />
+                  <Line type="monotone" dataKey="mood" stroke="var(--color-mood)" strokeWidth={2} dot={false} />
+                  <Line type="monotone" dataKey="energy" stroke="var(--color-energy)" strokeWidth={2} dot={false} />
+                </LineChart>
+              </ResponsiveContainer>
+            </ChartContainer>
+          </CardContent>
+        </Card>
     </div>
   );
 }

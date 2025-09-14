@@ -61,3 +61,9 @@ export type Appointment = {
   doctor: Doctor;
   reason: string;
 };
+
+export type DailyImprovementStat = {
+  date: string;
+  mood: number;
+  energy: number;
+};
