@@ -14,7 +14,7 @@ body {
     --card-foreground: 222 47% 11.2%;
     --popover: 0 0% 100%;
     --popover-foreground: 222 47% 11.2%;
-    --primary: 221 83% 53%; /* A more modern, vibrant blue */
+    --primary: 0 84.2% 60.2%; /* A more modern, vibrant red */
     --primary-foreground: 210 40% 98%;
     --secondary: 210 40% 96.1%;
     --secondary-foreground: 222 47% 11.2%;
@@ -26,7 +26,7 @@ body {
     --destructive-foreground: 210 40% 98%;
     --border: 214.3 31.8% 91.4%;
     --input: 214.3 31.8% 91.4%;
-    --ring: 221 83% 53%;
+    --ring: 0 84.2% 60.2%;
     --chart-1: 221 83% 53%;
     --chart-2: 255 75% 60%;
     --chart-3: 197 37% 24%;
@@ -35,12 +35,12 @@ body {
     --radius: 0.5rem;
     --sidebar-background: 0 0% 100%;
     --sidebar-foreground: 222 47% 11.2%;
-    --sidebar-primary: 221 83% 53%;
+    --sidebar-primary: 0 84.2% 60.2%;
     --sidebar-primary-foreground: 210 40% 98%;
     --sidebar-accent: 210 40% 96.1%;
     --sidebar-accent-foreground: 222 47% 11.2%;
     --sidebar-border: 214.3 31.8% 91.4%;
-    --sidebar-ring: 221 83% 53%;
+    --sidebar-ring: 0 84.2% 60.2%;
   }
   .dark {
     --background: 222 47% 11.2%;
@@ -49,7 +49,7 @@ body {
     --card-foreground: 210 40% 98%;
     --popover: 222 47% 11.2%;
     --popover-foreground: 210 40% 98%;
-    --primary: 217 91% 60%;
+    --primary: 0 72% 51%;
     --primary-foreground: 210 40% 98%;
     --secondary: 217.2 32.6% 17.5%;
     --secondary-foreground: 210 40% 98%;
@@ -61,7 +61,7 @@ body {
     --destructive-foreground: 210 40% 98%;
     --border: 217.2 32.6% 17.5%;
     --input: 217.2 32.6% 17.5%;
-    --ring: 217 91% 60%;
+    --ring: 0 72% 51%;
     --chart-1: 217 91% 60%;
     --chart-2: 259 91% 77%;
     --chart-3: 197 37% 24%;
@@ -69,12 +69,12 @@ body {
     --chart-5: 27 87% 67%;
     --sidebar-background: 222 47% 11.2%;
     --sidebar-foreground: 210 40% 98%;
-    --sidebar-primary: 217 91% 60%;
+    --sidebar-primary: 0 72% 51%;
     --sidebar-primary-foreground: 210 40% 98%;
     --sidebar-accent: 217.2 32.6% 17.5%;
     --sidebar-accent-foreground: 210 40% 98%;
     --sidebar-border: 217.2 32.6% 17.5%;
-    --sidebar-ring: 217 91% 60%;
+    --sidebar-ring: 0 72% 51%;
   }
 }
 
