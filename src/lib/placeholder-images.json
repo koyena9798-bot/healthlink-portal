@@ -1,3 +1,41 @@
+
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "doc1",
+      "description": "Avatar for Dr. Evelyn Reed",
+      "imageUrl": "https://picsum.photos/seed/doc1/100/100",
+      "imageHint": "doctor portrait"
+    },
+    {
+      "id": "doc2",
+      "description": "Avatar for Dr. Ben Carter",
+      "imageUrl": "https://picsum.photos/seed/doc2/100/100",
+      "imageHint": "doctor portrait"
+    },
+    {
+      "id": "doc3",
+      "description": "Avatar for Dr. Olivia Chen",
+      "imageUrl": "https://picsum.photos/seed/doc3/100/100",
+      "imageHint": "doctor portrait"
+    },
+    {
+      "id": "pat1",
+      "description": "Avatar for Alex Johnson",
+      "imageUrl": "https://picsum.photos/seed/pat1/100/100",
+      "imageHint": "person smiling"
+    },
+    {
+      "id": "pat2",
+      "description": "Avatar for Maria Garcia",
+      "imageUrl": "https://picsum.photos/seed/pat2/100/100",
+      "imageHint": "child smiling"
+    },
+    {
+      "id": "pat3",
+      "description": "Avatar for James Smith",
+      "imageUrl": "https://picsum.photos/seed/pat3/100/100",
+      "imageHint": "older man"
+    }
+  ]
 }
