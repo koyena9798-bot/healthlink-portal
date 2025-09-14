@@ -127,9 +127,9 @@ export default function LoginPage() {
       </div>
       <div className="hidden bg-muted lg:block">
         <Image
-          src="https://picsum.photos/seed/login/1200/1800"
-          alt="A team of medical professionals"
-          data-ai-hint="medical team smiling"
+          src="https://picsum.photos/seed/doctor/1200/1800"
+          alt="A professional doctor"
+          data-ai-hint="professional doctor"
           width="1200"
           height="1800"
           className="h-full w-full object-cover"
