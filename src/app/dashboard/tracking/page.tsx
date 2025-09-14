@@ -15,8 +15,8 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
+import { Input } from "@/components/ui/input";
 
 export default function HealthTrackingPage() {
   const { toast } = useToast();
@@ -26,6 +26,8 @@ export default function HealthTrackingPage() {
   const [symptoms, setSymptoms] = useState("");
   const [medicationTaken, setMedicationTaken] = useState(false);
   const [notes, setNotes] = useState("");
+  const [systolic, setSystolic] = useState<number | string>("");
+  const [diastolic, setDiastolic] = useState<number | string>("");
 
   const selectedDayStats = stats.find(
     (s) => new Date(s.date).toDateString() === (date || new Date()).toDateString()
@@ -41,6 +43,8 @@ export default function HealthTrackingPage() {
     setSymptoms(statsForDay?.symptoms || "");
     setMedicationTaken(statsForDay?.medicationTaken || false);
     setNotes(statsForDay?.notes || "");
+    setSystolic(statsForDay?.bloodPressure?.systolic || "");
+    setDiastolic(statsForDay?.bloodPressure?.diastolic || "");
   };
 
   const handleDateSelect = (selectedDate: Date | undefined) => {
@@ -64,8 +68,10 @@ export default function HealthTrackingPage() {
       symptoms,
       medicationTaken,
       notes,
-      // For this example, we'll keep blood pressure static if it exists
-      bloodPressure: selectedDayStats?.bloodPressure,
+      bloodPressure: 
+        (systolic && diastolic) 
+        ? { systolic: Number(systolic), diastolic: Number(diastolic) }
+        : undefined,
     };
 
     const existingIndex = stats.findIndex(
@@ -143,27 +149,32 @@ export default function HealthTrackingPage() {
                 onChange={(e) => setSymptoms(e.target.value)}
               />
             </div>
+
             <div className="space-y-4">
-               <div className="flex items-center space-x-2">
-                <Checkbox
-                  id="medication"
-                  checked={medicationTaken}
-                  onCheckedChange={(checked) => setMedicationTaken(!!checked)}
-                />
-                <Label htmlFor="medication">
-                  Took prescribed medication
-                </Label>
-              </div>
-              {selectedDayStats?.bloodPressure && (
-                 <div>
-                    <Label>Blood Pressure</Label>
-                    <div className="flex gap-2 mt-1">
-                        <Badge variant="secondary">Systolic: {selectedDayStats.bloodPressure.systolic} mmHg</Badge>
-                        <Badge variant="secondary">Diastolic: {selectedDayStats.bloodPressure.diastolic} mmHg</Badge>
-                    </div>
+              <Label>Blood Pressure</Label>
+              <div className="flex gap-4">
+                <div className="space-y-2">
+                    <Label htmlFor="systolic" className="text-xs text-muted-foreground">Systolic</Label>
+                    <Input id="systolic" type="number" placeholder="120" value={systolic} onChange={e => setSystolic(e.target.value)} />
                 </div>
-              )}
+                <div className="space-y-2">
+                    <Label htmlFor="diastolic" className="text-xs text-muted-foreground">Diastolic</Label>
+                    <Input id="diastolic" type="number" placeholder="80" value={diastolic} onChange={e => setDiastolic(e.target.value)} />
+                </div>
+              </div>
             </div>
+
+            <div className="flex items-center space-x-2">
+              <Checkbox
+                id="medication"
+                checked={medicationTaken}
+                onCheckedChange={(checked) => setMedicationTaken(!!checked)}
+              />
+              <Label htmlFor="medication">
+                Took prescribed medication
+              </Label>
+            </div>
+           
             <div className="space-y-2">
               <Label htmlFor="notes">Notes</Label>
               <Textarea
