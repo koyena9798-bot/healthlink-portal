@@ -45,7 +45,7 @@ import {
 import { appointments, healthStats, medicalRecords, patients } from "@/lib/data";
 import { useEffect, useState } from "react";
 import { HealthStat, Patient } from "@/lib/types";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 
 // Helper to generate dynamic trend data
 const generateHealthTrendsData = (patientId: string) => {
@@ -103,7 +103,7 @@ const generateImprovementData = (patientId: string) => {
 
 
 export default function DashboardPage() {
-  const pathname = usePathname();
+  const searchParams = useSearchParams(); // Use searchParams to react to URL query changes
   const [activePatient, setActivePatient] = useState<Patient | null>(null);
   const [healthTrendsData, setHealthTrendsData] = useState<any[]>([]);
   const [dailyImprovementStats, setDailyImprovementStats] = useState<any[]>([]);
@@ -113,6 +113,7 @@ export default function DashboardPage() {
   const [nextAppointmentIn, setNextAppointmentIn] = useState<number | null>(null);
 
   useEffect(() => {
+    // This effect now correctly depends on searchParams, which changes when the user selects a new patient.
     const storedPatientId = localStorage.getItem("activePatient") || patients[0]?.id;
     
     if (storedPatientId) {
@@ -155,7 +156,7 @@ export default function DashboardPage() {
         setNextAppointmentIn(null);
       }
     }
-  }, [pathname]);
+  }, [searchParams]);
 
   const bpChartConfig = {
     systolic: {

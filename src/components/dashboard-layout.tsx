@@ -81,9 +81,9 @@ export default function DashboardLayout({
   const handlePatientChange = (patientId: string) => {
     setActivePatient(patientId);
     localStorage.setItem("activePatient", patientId);
-    // A bit of a hack to force a re-render on the same page.
-    // In a full-fledged app, you might use a more robust state management solution.
-    router.push(pathname + '?t=' + new Date().getTime());
+    // This now correctly triggers a re-render on the dashboard page
+    // by updating the URL's search parameters, which the page is listening to.
+    router.push(pathname + '?patient=' + patientId);
   };
 
 
