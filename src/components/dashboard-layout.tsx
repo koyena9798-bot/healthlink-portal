@@ -11,6 +11,7 @@ import {
   Stethoscope,
   Users,
   CalendarCheck,
+  CalendarDays,
 } from "lucide-react";
 
 import {
@@ -41,6 +42,7 @@ import { Button } from "./ui/button";
 
 const navItems = [
   { href: "/dashboard", icon: LayoutDashboard, label: "Dashboard" },
+  { href: "/dashboard/appointments", icon: CalendarDays, label: "Appointments" },
   { href: "/dashboard/history", icon: HeartPulse, label: "Medical History" },
   { href: "/dashboard/documents", icon: FileText, label: "Documents" },
   { href: "/dashboard/tracking", icon: CalendarCheck, label: "Health Tracking" },
