@@ -39,6 +39,7 @@ import {
 } from "./ui/select";
 import { patients } from "@/lib/data";
 import { Button } from "./ui/button";
+import { ThemeToggle } from "./theme-toggle";
 
 const navItems = [
   { href: "/dashboard", icon: LayoutDashboard, label: "Dashboard" },
@@ -173,6 +174,7 @@ export default function DashboardLayout({
           <SidebarTrigger className="flex items-center gap-2" />
           <div className="flex items-center gap-4">
             <ChatAssistant />
+            <ThemeToggle />
             <UserNav />
           </div>
         </header>
