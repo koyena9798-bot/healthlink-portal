@@ -50,24 +50,24 @@ import { HealthStat } from "@/lib/types";
 // Helper to generate dynamic trend data
 const generateHealthTrendsData = () => {
     const data = [];
-    let lastSystolic = 120 + Math.floor(Math.random() * 10);
-    let lastDiastolic = 80 + Math.floor(Math.random() * 5);
+    let lastSystolic = 115 + Math.floor(Math.random() * 15); // Start between 115-130
+    let lastDiastolic = 75 + Math.floor(Math.random() * 10); // Start between 75-85
 
     for (let i = 20; i > 0; i--) {
         const date = new Date();
         date.setDate(date.getDate() - i);
         
-        lastSystolic += Math.floor(Math.random() * 7) - 3; // Fluctuate by +/- 3
-        lastDiastolic += Math.floor(Math.random() * 5) - 2; // Fluctuate by +/- 2
+        lastSystolic += Math.floor(Math.random() * 5) - 2; // Fluctuate by +/- 2
+        lastDiastolic += Math.floor(Math.random() * 4) - 1.5; // Fluctuate by +/- 1.5
         
-        // Clamp values to a reasonable range
-        lastSystolic = Math.max(100, Math.min(140, lastSystolic));
-        lastDiastolic = Math.max(65, Math.min(90, lastDiastolic));
+        // Clamp values to a more realistic medical range
+        lastSystolic = Math.max(105, Math.min(135, lastSystolic));
+        lastDiastolic = Math.max(70, Math.min(88, lastDiastolic));
 
         data.push({
             date: date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
-            systolic: lastSystolic,
-            diastolic: lastDiastolic,
+            systolic: Math.round(lastSystolic),
+            diastolic: Math.round(lastDiastolic),
         });
     }
     return data;
@@ -75,13 +75,24 @@ const generateHealthTrendsData = () => {
 
 const generateImprovementData = () => {
     const data = [];
+    let lastMood = 6 + Math.random() * 2; // Start mood between 6-8
+    let lastEnergy = 5 + Math.random() * 2; // Start energy between 5-7
+
     for (let i = 30; i > 0; i--) {
         const date = new Date();
         date.setDate(date.getDate() - i);
+
+        lastMood += Math.random() * 1 - 0.5; // Fluctuate by +/- 0.5
+        lastEnergy += Math.random() * 1.2 - 0.6; // Fluctuate by +/- 0.6
+        
+        // Clamp values to the 1-10 scale
+        lastMood = Math.max(4, Math.min(9.5, lastMood));
+        lastEnergy = Math.max(3, Math.min(9, lastEnergy));
+
         data.push({
             date: date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
-            mood: Math.floor(Math.random() * 5) + 5, // Random mood between 5 and 9
-            energy: Math.floor(Math.random() * 5) + 4, // Random energy between 4 and 8
+            mood: parseFloat(lastMood.toFixed(1)),
+            energy: parseFloat(lastEnergy.toFixed(1)),
         });
     }
     return data;
