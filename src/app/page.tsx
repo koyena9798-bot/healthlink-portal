@@ -54,7 +54,8 @@ export default function LoginPage() {
             HealthLink Portal
           </CardTitle>
           <CardDescription>
-            Your centralized health information hub.
+            Your centralized health information hub. <br />
+            For testing, use email `test@test.com` and password `password`.
           </CardDescription>
         </CardHeader>
         <CardContent>
