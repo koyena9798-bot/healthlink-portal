@@ -9,31 +9,81 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { healthStats } from "@/lib/data";
+import { healthStats as initialHealthStats } from "@/lib/data";
+import { HealthStat } from "@/lib/types";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { useToast } from "@/hooks/use-toast";
 
 export default function HealthTrackingPage() {
+  const { toast } = useToast();
+  const [stats, setStats] = useState<HealthStat[]>(initialHealthStats);
   const [date, setDate] = useState<Date | undefined>(new Date());
-  const [selectedDayStats, setSelectedDayStats] = useState(
-    healthStats.find(
-      (s) => new Date(s.date).toDateString() === new Date().toDateString()
-    )
+  
+  const [symptoms, setSymptoms] = useState("");
+  const [medicationTaken, setMedicationTaken] = useState(false);
+  const [notes, setNotes] = useState("");
+
+  const selectedDayStats = stats.find(
+    (s) => new Date(s.date).toDateString() === (date || new Date()).toDateString()
   );
+
+  const updateFormForDate = (selectedDate: Date | undefined) => {
+    if (!selectedDate) return;
+
+    const statsForDay = stats.find(
+      (s) => new Date(s.date).toDateString() === selectedDate.toDateString()
+    );
+
+    setSymptoms(statsForDay?.symptoms || "");
+    setMedicationTaken(statsForDay?.medicationTaken || false);
+    setNotes(statsForDay?.notes || "");
+  };
 
   const handleDateSelect = (selectedDate: Date | undefined) => {
     setDate(selectedDate);
-    if (selectedDate) {
-      const stats = healthStats.find(
-        (s) => new Date(s.date).toDateString() === selectedDate.toDateString()
-      );
-      setSelectedDayStats(stats);
+    updateFormForDate(selectedDate);
+  };
+  
+  useState(() => {
+    updateFormForDate(date);
+  });
+
+  const handleSaveLog = () => {
+    if (!date) return;
+
+    const newStat: HealthStat = {
+      date: date.toISOString().split("T")[0],
+      symptoms,
+      medicationTaken,
+      notes,
+      // For this example, we'll keep blood pressure static if it exists
+      bloodPressure: selectedDayStats?.bloodPressure,
+    };
+
+    const existingIndex = stats.findIndex(
+      (s) => new Date(s.date).toDateString() === date.toDateString()
+    );
+
+    let updatedStats;
+    if (existingIndex > -1) {
+      // Update existing
+      updatedStats = [...stats];
+      updatedStats[existingIndex] = newStat;
     } else {
-      setSelectedDayStats(undefined);
+      // Add new
+      updatedStats = [...stats, newStat];
     }
+    
+    setStats(updatedStats);
+    
+    toast({
+      title: "Log Saved",
+      description: `Your health log for ${date.toLocaleDateString()} has been saved.`,
+    });
   };
 
   return (
@@ -53,12 +103,12 @@ export default function HealthTrackingPage() {
               onSelect={handleDateSelect}
               className="rounded-md border"
               modifiers={{
-                logged: healthStats.map((s) => new Date(s.date)),
+                logged: stats.map((s) => new Date(s.date)),
               }}
               modifiersStyles={{
                 logged: {
-                  color: 'hsl(var(--primary))',
-                  fontWeight: 'bold',
+                  color: "hsl(var(--primary))",
+                  fontWeight: "bold",
                 },
               }}
             />
@@ -73,7 +123,7 @@ export default function HealthTrackingPage() {
             </CardTitle>
             <CardDescription>
               {selectedDayStats
-                ? "Viewing your log for this day."
+                ? "Viewing or updating your log."
                 : "No data for this day. Fill below to add."}
             </CardDescription>
           </CardHeader>
@@ -83,14 +133,16 @@ export default function HealthTrackingPage() {
               <Textarea
                 id="symptoms"
                 placeholder="e.g., Headache, fatigue..."
-                defaultValue={selectedDayStats?.symptoms}
+                value={symptoms}
+                onChange={(e) => setSymptoms(e.target.value)}
               />
             </div>
             <div className="space-y-4">
-              <div className="flex items-center space-x-2">
+               <div className="flex items-center space-x-2">
                 <Checkbox
                   id="medication"
-                  defaultChecked={selectedDayStats?.medicationTaken}
+                  checked={medicationTaken}
+                  onCheckedChange={(checked) => setMedicationTaken(!!checked)}
                 />
                 <Label htmlFor="medication">
                   Took prescribed medication
@@ -106,8 +158,16 @@ export default function HealthTrackingPage() {
                 </div>
               )}
             </div>
-
-            <Button className="w-full">
+            <div className="space-y-2">
+              <Label htmlFor="notes">Notes</Label>
+              <Textarea
+                id="notes"
+                placeholder="Add any notes for yourself, your doctor, or guardian..."
+                value={notes}
+                onChange={(e) => setNotes(e.target.value)}
+              />
+            </div>
+            <Button onClick={handleSaveLog} className="w-full">
               {selectedDayStats ? "Update Log" : "Save Log"}
             </Button>
           </CardContent>

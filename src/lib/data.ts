@@ -266,29 +266,34 @@ export const healthStats: HealthStat[] = [
     symptoms: "Slight headache in the morning.",
     medicationTaken: true,
     bloodPressure: { systolic: 125, diastolic: 82 },
+    notes: "Felt better after taking a short walk.",
   },
   {
     date: "2024-07-16",
     symptoms: "None",
     medicationTaken: true,
     bloodPressure: { systolic: 122, diastolic: 80 },
+    notes: "Energy levels were good today."
   },
   {
     date: "2024-07-17",
     symptoms: "Feeling tired.",
     medicationTaken: false,
     bloodPressure: { systolic: 128, diastolic: 85 },
+    notes: "Skipped evening medication by mistake. Feeling a bit off.",
   },
   {
     date: '2024-07-18',
     symptoms: 'Feeling great',
     medicationTaken: true,
     bloodPressure: {systolic: 120, diastolic: 78},
+    notes: "Guardian note: Patient seems to be in good spirits."
   },
   {
     date: '2024-07-19',
     symptoms: 'Knee pain after jogging.',
     medicationTaken: false,
+    notes: "Doctor's note: Advised patient to rest and apply ice. If pain persists, schedule a visit."
   },
 ];
 
