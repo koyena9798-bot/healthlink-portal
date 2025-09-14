@@ -32,7 +32,9 @@ export function UserNav() {
     const role = localStorage.getItem("userRole") as UserRole;
     if (role && userProfiles[role]) {
       setUser(userProfiles[role]);
-    } else {
+    } else if (role) {
+      // Role exists but not in profiles, maybe we need to handle this case
+      // For now, redirecting to login
       router.push('/');
     }
   }, [router]);
