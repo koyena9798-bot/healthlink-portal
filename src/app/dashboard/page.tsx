@@ -20,7 +20,6 @@ import {
   YAxis,
 } from "recharts";
 
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -43,15 +42,17 @@ import {
   ChartTooltipContent,
 } from "@/components/ui/chart";
 
-import { appointments, healthStats, medicalRecords } from "@/lib/data";
+import { appointments, healthStats, medicalRecords, patients } from "@/lib/data";
 import { useEffect, useState } from "react";
-import { HealthStat } from "@/lib/types";
+import { HealthStat, Patient } from "@/lib/types";
 
 // Helper to generate dynamic trend data
-const generateHealthTrendsData = () => {
+const generateHealthTrendsData = (patientId: string) => {
     const data = [];
-    let lastSystolic = 115 + Math.floor(Math.random() * 15); // Start between 115-130
-    let lastDiastolic = 75 + Math.floor(Math.random() * 10); // Start between 75-85
+    // Use patientId to seed randomness for consistency
+    const seed = patientId.charCodeAt(0) || 1;
+    let lastSystolic = 115 + (seed % 15); // Start between 115-130
+    let lastDiastolic = 75 + (seed % 10); // Start between 75-85
 
     for (let i = 20; i > 0; i--) {
         const date = new Date();
@@ -73,10 +74,11 @@ const generateHealthTrendsData = () => {
     return data;
 };
 
-const generateImprovementData = () => {
+const generateImprovementData = (patientId: string) => {
     const data = [];
-    let lastMood = 6 + Math.random() * 2; // Start mood between 6-8
-    let lastEnergy = 5 + Math.random() * 2; // Start energy between 5-7
+    const seed = patientId.charCodeAt(1) || 1;
+    let lastMood = 6 + (seed % 2); // Start mood between 6-8
+    let lastEnergy = 5 + (seed % 2); // Start energy between 5-7
 
     for (let i = 30; i > 0; i--) {
         const date = new Date();
@@ -100,26 +102,57 @@ const generateImprovementData = () => {
 
 
 export default function DashboardPage() {
+  const [activePatient, setActivePatient] = useState<Patient | null>(null);
   const [healthTrendsData, setHealthTrendsData] = useState<any[]>([]);
   const [dailyImprovementStats, setDailyImprovementStats] = useState<any[]>([]);
   const [latestHealthStats, setLatestHealthStats] = useState<HealthStat | null>(null);
   const [recentActivityCount, setRecentActivityCount] = useState(0);
+  const [upcomingAppointments, setUpcomingAppointments] = useState<any[]>([]);
+  const [nextAppointmentIn, setNextAppointmentIn] = useState<number | null>(null);
 
   useEffect(() => {
-    setHealthTrendsData(generateHealthTrendsData());
-    setDailyImprovementStats(generateImprovementData());
+    const storedPatientId = localStorage.getItem("activePatient") || patients[0]?.id;
     
-    // In a real app, this would be filtered by the active patient ID
-    const sortedStats = [...healthStats].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
-    if (sortedStats.length > 0) {
-      setLatestHealthStats(sortedStats[0]);
-    }
-    
-    const oneWeekAgo = new Date();
-    oneWeekAgo.setDate(oneWeekAgo.getDate() - 7);
-    const recentRecords = medicalRecords.filter(r => new Date(r.date) > oneWeekAgo);
-    setRecentActivityCount(recentRecords.length);
+    if (storedPatientId) {
+      const patient = patients.find(p => p.id === storedPatientId);
+      setActivePatient(patient || null);
 
+      // Generate data based on the active patient
+      setHealthTrendsData(generateHealthTrendsData(storedPatientId));
+      setDailyImprovementStats(generateImprovementData(storedPatientId));
+
+      const patientHealthStats = healthStats.filter(s => s.patientId === storedPatientId);
+      const sortedStats = [...patientHealthStats].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+      if (sortedStats.length > 0) {
+        setLatestHealthStats(sortedStats[0]);
+      } else {
+        setLatestHealthStats(null);
+      }
+      
+      const oneWeekAgo = new Date();
+      oneWeekAgo.setDate(oneWeekAgo.getDate() - 7);
+      const patientMedicalRecords = medicalRecords.filter(r => r.patientId === storedPatientId);
+      const recentRecords = patientMedicalRecords.filter(r => new Date(r.date) > oneWeekAgo);
+      setRecentActivityCount(recentRecords.length);
+
+      const patientAppointments = appointments.filter(a => a.patientId === storedPatientId);
+      const futureAppointments = patientAppointments
+        .map(a => ({...a, dateObj: new Date(a.date)}))
+        .filter(a => a.dateObj > new Date())
+        .sort((a, b) => a.dateObj.getTime() - b.dateObj.getTime());
+
+      setUpcomingAppointments(futureAppointments);
+
+      if (futureAppointments.length > 0) {
+        const nextAppointmentDate = futureAppointments[0].dateObj;
+        const today = new Date();
+        const timeDiff = nextAppointmentDate.getTime() - today.getTime();
+        const dayDiff = Math.ceil(timeDiff / (1000 * 3600 * 24));
+        setNextAppointmentIn(dayDiff);
+      } else {
+        setNextAppointmentIn(null);
+      }
+    }
   }, []);
 
   const bpChartConfig = {
@@ -144,27 +177,9 @@ export default function DashboardPage() {
     },
   };
 
-  const [nextAppointmentIn, setNextAppointmentIn] = useState<number | null>(null);
-
-  useEffect(() => {
-    if (appointments.length > 0) {
-      const upcomingAppointments = appointments
-        .map(a => ({...a, dateObj: new Date(a.date)}))
-        .filter(a => a.dateObj > new Date())
-        .sort((a, b) => a.dateObj.getTime() - b.dateObj.getTime());
-
-      if (upcomingAppointments.length > 0) {
-        const nextAppointmentDate = upcomingAppointments[0].dateObj;
-        const today = new Date();
-        const timeDiff = nextAppointmentDate.getTime() - today.getTime();
-        const dayDiff = Math.ceil(timeDiff / (1000 * 3600 * 24));
-        setNextAppointmentIn(dayDiff);
-      }
-    }
-  }, []);
-
   const latestBloodPressure = latestHealthStats?.bloodPressure;
-  const bpChange = -2; // This would be calculated in a real app
+  // This is a dummy calculation for demonstration
+  const bpChange = latestHealthStats ? -2 + (activePatient?.id.charCodeAt(0) % 5 - 2) : 0;
 
   return (
     <div className="flex flex-col gap-4 md:gap-8">
@@ -194,7 +209,7 @@ export default function DashboardPage() {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">
-              {latestHealthStats ? `${Math.floor(Math.random() * 20) + 90} mg/dL` : 'N/A'}
+              {latestHealthStats?.bloodSugar ? `${latestHealthStats.bloodSugar} mg/dL` : 'N/A'}
             </div>
             <p className="text-xs text-muted-foreground">
               Last tested {latestHealthStats ? new Date(latestHealthStats.date).toLocaleDateString() : 'N/A'}
@@ -209,7 +224,7 @@ export default function DashboardPage() {
             <CalendarClock className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{appointments.length}</div>
+            <div className="text-2xl font-bold">{upcomingAppointments.length}</div>
             <p className="text-xs text-muted-foreground">
               {nextAppointmentIn !== null ? `Next one in ${nextAppointmentIn} days` : "No upcoming appointments"}
             </p>
@@ -233,7 +248,7 @@ export default function DashboardPage() {
           <CardHeader>
             <CardTitle>Health Trends</CardTitle>
             <CardDescription>
-              Blood pressure readings for the last 20 days.
+              Blood pressure readings for {activePatient?.name || '...'} for the last 20 days.
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -267,7 +282,7 @@ export default function DashboardPage() {
             <div className="grid gap-2">
               <CardTitle>Upcoming Appointments</CardTitle>
               <CardDescription>
-                You have {appointments.length} appointments scheduled.
+                You have {upcomingAppointments.length} appointments scheduled.
               </CardDescription>
             </div>
             <Button asChild size="sm" className="ml-auto gap-1">
@@ -286,7 +301,7 @@ export default function DashboardPage() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {appointments.slice(0, 3).map((appointment) => (
+                {upcomingAppointments.slice(0, 3).map((appointment) => (
                   <TableRow key={appointment.id}>
                     <TableCell>
                       <div className="font-medium">{appointment.doctor.name}</div>
@@ -308,7 +323,7 @@ export default function DashboardPage() {
           <CardHeader>
             <CardTitle>Daily Improvement Stats</CardTitle>
             <CardDescription>
-              Mood and energy levels over the last month. (1-10 scale)
+              Mood and energy levels for {activePatient?.name || '...'} over the last month (1-10 scale).
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -337,5 +352,3 @@ export default function DashboardPage() {
     </div>
   );
 }
-
-    

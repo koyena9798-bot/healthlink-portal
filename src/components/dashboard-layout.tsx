@@ -56,7 +56,7 @@ export default function DashboardLayout({
   const pathname = usePathname();
   const router = useRouter();
   const [role, setRole] = useState<UserRole>(null);
-  const [activePatient, setActivePatient] = useState(patients[0].id);
+  const [activePatient, setActivePatient] = useState<string | null>(null);
 
   useEffect(() => {
     const storedRole = localStorage.getItem("userRole") as UserRole;
@@ -65,16 +65,38 @@ export default function DashboardLayout({
     } else {
       router.push("/");
     }
+
+    const storedPatient = localStorage.getItem("activePatient");
+    if (storedPatient) {
+      setActivePatient(storedPatient);
+    } else {
+      const defaultPatient = patients[0]?.id;
+      if (defaultPatient) {
+        setActivePatient(defaultPatient);
+        localStorage.setItem("activePatient", defaultPatient);
+      }
+    }
   }, [router]);
+
+  const handlePatientChange = (patientId: string) => {
+    setActivePatient(patientId);
+    localStorage.setItem("activePatient", patientId);
+    // Force a re-render of the child component by navigating to the same path
+    // A bit of a hack, but effective for this prototype structure
+     router.replace(pathname);
+  };
+
 
   const handleLogout = () => {
     localStorage.removeItem("userRole");
+    localStorage.removeItem("userId");
+    localStorage.removeItem("activePatient");
     router.push("/");
   };
 
   const PatientSelector = () => (
     <div className="p-2">
-      <Select value={activePatient} onValueChange={setActivePatient}>
+      <Select value={activePatient || ""} onValueChange={handlePatientChange}>
         <SelectTrigger className="h-9">
           <SelectValue placeholder="Select Patient" />
         </SelectTrigger>
@@ -88,7 +110,7 @@ export default function DashboardLayout({
           {patients.map((p) => (
             <SelectItem key={p.id} value={p.id}>
               <div className="flex items-center gap-2">
-                <Users className="h-4 w-4" />
+                {/* Simplified view for selector */}
                 <span>{p.name}</span>
               </div>
             </SelectItem>
