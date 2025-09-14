@@ -40,13 +40,17 @@ export default function LoginPage() {
       });
       return;
     }
+    // In a real app, you'd validate credentials here.
+    // For this prototype, we'll just store the selected role.
     localStorage.setItem("userRole", role);
+    localStorage.setItem("userId", identity); // Store identifier for user lookup
     router.push("/dashboard");
   };
-  
-  const handleHintClick = (testRole: UserRole) => {
+
+  const handleHintClick = (testRole: UserRole, userId?: string) => {
     if (!testRole) return;
-    const testEmail = 'test@test.com';
+    
+    const testEmail = userId ? `${userId.split(' ').join('.').toLowerCase()}@example.com` : 'test@test.com';
     const testPassword = 'password';
 
     setIdentity(testEmail);
@@ -56,6 +60,7 @@ export default function LoginPage() {
     // Use a timeout to allow state to update before logging in
     setTimeout(() => {
         localStorage.setItem("userRole", testRole);
+        localStorage.setItem("userId", testEmail);
         router.push("/dashboard");
     }, 100);
   };
@@ -74,9 +79,9 @@ export default function LoginPage() {
             Your centralized health information hub. <br />
             <div className="text-xs mt-2">
                 For testing, click to log in as a:
-                <span className="cursor-pointer text-primary underline ml-1" onClick={() => handleHintClick('patient')}>Patient</span>,
-                <span className="cursor-pointer text-primary underline ml-1" onClick={() => handleHintClick('guardian')}>Guardian</span>,
-                <span className="cursor-pointer text-primary underline ml-1" onClick={() => handleHintClick('doctor')}>Doctor</span>.
+                <span className="cursor-pointer text-primary underline ml-1" onClick={() => handleHintClick('patient', 'Alex Johnson')}>Patient</span>,
+                <span className="cursor-pointer text-primary underline ml-1" onClick={() => handleHintClick('guardian', 'Dana Scully')}>Guardian</span>,
+                <span className="cursor-pointer text-primary underline ml-1" onClick={() => handleHintClick('doctor', 'Dr. Evelyn Reed')}>Doctor</span>.
             </div>
           </CardDescription>
         </CardHeader>

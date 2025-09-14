@@ -18,11 +18,43 @@ import {
 import { User, UserRole } from "@/lib/types";
 import { patients, doctors } from "@/lib/data";
 
-const userProfiles: Record<string, User> = {
-    patient: { ...patients[0], role: "patient", email: 'alex.j@email.com' },
-    guardian: { id: 'guard1', name: 'Dana Scully', email: 'dana.s@email.com', avatarUrl: 'https://picsum.photos/seed/guard1/100/100', role: 'guardian' },
-    doctor: { ...doctors[0], role: "doctor", email: 'e.reed@clinic.com' },
+const generateUserProfiles = () => {
+    const profiles: Record<string, User> = {};
+  
+    // Add patients
+    patients.forEach(p => {
+        const email = `${p.name.split(' ').join('.').toLowerCase()}@example.com`;
+        profiles[email] = {
+            ...p,
+            role: 'patient',
+            email: email,
+        };
+    });
+
+    // Add doctors
+    doctors.forEach(d => {
+        const email = `${d.name.split(' ').join('.').toLowerCase()}@example.com`;
+        profiles[email] = {
+            ...d,
+            role: 'doctor',
+            email: email,
+        };
+    });
+    
+    // Add guardian
+    const guardianEmail = 'dana.scully@example.com';
+    profiles[guardianEmail] = { id: 'guard1', name: 'Dana Scully', email: guardianEmail, avatarUrl: 'https://picsum.photos/seed/guard1/100/100', role: 'guardian' };
+    
+    // Add default test users
+    profiles['test@test.com'] = profiles[`${patients[0].name.split(' ').join('.').toLowerCase()}@example.com`];
+    profiles['alex.j@email.com'] = profiles[`${patients[0].name.split(' ').join('.').toLowerCase()}@example.com`];
+    profiles['e.reed@clinic.com'] = profiles[`${doctors[0].name.split(' ').join('.').toLowerCase()}@example.com`];
+
+
+    return profiles;
 }
+
+const userProfiles = generateUserProfiles();
 
 export function UserNav() {
   const router = useRouter();
@@ -30,17 +62,29 @@ export function UserNav() {
 
   useEffect(() => {
     const role = localStorage.getItem("userRole") as UserRole;
-    if (role && userProfiles[role]) {
-      setUser(userProfiles[role]);
-    } else if (role) {
-      // Role exists but not in profiles, maybe we need to handle this case
-      // For now, redirecting to login
+    const userId = localStorage.getItem("userId") as string;
+    
+    let userToSet = null;
+
+    if (userId && userProfiles[userId]) {
+        userToSet = userProfiles[userId];
+    } else if (role && !userId) {
+      // Fallback for previous login method
+      if (role === 'patient') userToSet = userProfiles[`${patients[0].name.split(' ').join('.').toLowerCase()}@example.com`];
+      if (role === 'doctor') userToSet = userProfiles[`${doctors[0].name.split(' ').join('.').toLowerCase()}@example.com`];
+      if (role === 'guardian') userToSet = userProfiles['dana.scully@example.com'];
+    }
+    
+    if (userToSet) {
+        setUser(userToSet);
+    } else {
       router.push('/');
     }
   }, [router]);
 
   const handleLogout = () => {
     localStorage.removeItem("userRole");
+    localStorage.removeItem("userId");
     router.push("/");
   };
   
