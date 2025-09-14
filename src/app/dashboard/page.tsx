@@ -1,3 +1,5 @@
+"use client";
+
 import {
   Activity,
   ArrowUpRight,
@@ -40,6 +42,7 @@ import {
 } from "@/components/ui/chart";
 
 import { appointments, healthTrendsData, medicalRecords } from "@/lib/data";
+import { useEffect, useState } from "react";
 
 export default function DashboardPage() {
   const chartConfig = {
@@ -52,6 +55,21 @@ export default function DashboardPage() {
       color: "hsl(var(--accent))",
     },
   };
+
+  const [nextAppointmentIn, setNextAppointmentIn] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (appointments.length > 0) {
+      const nextAppointmentDate = new Date(appointments[0].date);
+      const today = new Date();
+      // To calculate the time difference of two dates
+      const timeDiff = nextAppointmentDate.getTime() - today.getTime();
+      // To calculate the no. of days between two dates
+      const dayDiff = Math.ceil(timeDiff / (1000 * 3600 * 24));
+      setNextAppointmentIn(dayDiff);
+    }
+  }, []);
+
   return (
     <div className="flex flex-col gap-4 md:gap-8">
       <div className="grid gap-4 md:grid-cols-2 md:gap-8 lg:grid-cols-4">
@@ -93,7 +111,7 @@ export default function DashboardPage() {
           <CardContent>
             <div className="text-2xl font-bold">{appointments.length}</div>
             <p className="text-xs text-muted-foreground">
-              Next one in {new Date(appointments[0].date).getDate() - new Date().getDate()} days
+              {nextAppointmentIn !== null ? `Next one in ${nextAppointmentIn} days` : "No upcoming appointments"}
             </p>
           </CardContent>
         </Card>
@@ -115,7 +133,7 @@ export default function DashboardPage() {
           <CardHeader>
             <CardTitle>Health Trends</CardTitle>
             <CardDescription>
-              Blood pressure readings for the last 7 days.
+              Blood pressure readings for the last 20 days.
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -128,6 +146,7 @@ export default function DashboardPage() {
                     tickLine={false}
                     tickMargin={10}
                     axisLine={false}
+                    interval={2}
                   />
                   <YAxis
                     tickLine={false}
