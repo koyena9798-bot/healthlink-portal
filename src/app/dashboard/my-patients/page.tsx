@@ -177,9 +177,9 @@ export default function MyPatientsPage() {
       )}
 
       <div>
-        <h1 className="text-2xl font-bold font-headline">My Patients</h1>
+        <h1 className="text-2xl font-bold font-headline">My Patients ({myPatients.length})</h1>
         <p className="text-muted-foreground">
-          Select a patient to view their detailed dashboard.
+          You are currently managing {myPatients.length} patients. Select one to view their detailed dashboard.
         </p>
       </div>
 
