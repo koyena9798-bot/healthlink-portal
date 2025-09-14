@@ -79,6 +79,12 @@ export default function DashboardLayout({
           <SelectValue placeholder="Select Patient" />
         </SelectTrigger>
         <SelectContent>
+            <SelectItem value="all">
+                <div className="flex items-center gap-2">
+                    <Users className="h-4 w-4" />
+                    <span>All Patients</span>
+                </div>
+            </SelectItem>
           {patients.map((p) => (
             <SelectItem key={p.id} value={p.id}>
               <div className="flex items-center gap-2">
