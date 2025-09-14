@@ -43,10 +43,43 @@ import {
   ChartTooltipContent,
 } from "@/components/ui/chart";
 
-import { appointments, healthTrendsData, dailyImprovementStats } from "@/lib/data";
+import { appointments, dailyImprovementStats } from "@/lib/data";
 import { useEffect, useState } from "react";
 
+// Helper to generate dynamic trend data
+const generateHealthTrendsData = () => {
+    const data = [];
+    let lastSystolic = 120 + Math.floor(Math.random() * 10);
+    let lastDiastolic = 80 + Math.floor(Math.random() * 5);
+
+    for (let i = 20; i > 0; i--) {
+        const date = new Date();
+        date.setDate(date.getDate() - i);
+        
+        lastSystolic += Math.floor(Math.random() * 7) - 3; // Fluctuate by +/- 3
+        lastDiastolic += Math.floor(Math.random() * 5) - 2; // Fluctuate by +/- 2
+        
+        // Clamp values to a reasonable range
+        lastSystolic = Math.max(100, Math.min(140, lastSystolic));
+        lastDiastolic = Math.max(65, Math.min(90, lastDiastolic));
+
+        data.push({
+            date: date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
+            systolic: lastSystolic,
+            diastolic: lastDiastolic,
+        });
+    }
+    return data;
+};
+
+
 export default function DashboardPage() {
+  const [healthTrendsData, setHealthTrendsData] = useState<any[]>([]);
+
+  useEffect(() => {
+    setHealthTrendsData(generateHealthTrendsData());
+  }, []);
+
   const bpChartConfig = {
     systolic: {
       label: "Systolic",
@@ -255,3 +288,5 @@ export default function DashboardPage() {
     </div>
   );
 }
+
+    

@@ -129,29 +129,6 @@ export const healthStats: HealthStat[] = patients.flatMap(patient =>
 
 // --- MOCK DATA FOR CHARTS (Aggregated/Sampled) ---
 
-export const healthTrendsData = [
-  { date: "Jul 1", systolic: 125, diastolic: 81 },
-  { date: "Jul 2", systolic: 126, diastolic: 82 },
-  { date: "Jul 3", systolic: 124, diastolic: 80 },
-  { date: "Jul 4", systolic: 122, diastolic: 79 },
-  { date: "Jul 5", systolic: 123, diastolic: 80 },
-  { date: "Jul 6", systolic: 125, diastolic: 81 },
-  { date: "Jul 7", systolic: 128, diastolic: 84 },
-  { date: "Jul 8", systolic: 127, diastolic: 83 },
-  { date: "Jul 9", systolic: 125, diastolic: 82 },
-  { date: "Jul 10", systolic: 124, diastolic: 81 },
-  { date: "Jul 11", systolic: 123, diastolic: 80 },
-  { date: "Jul 12", systolic: 120, diastolic: 80 },
-  { date: "Jul 13", systolic: 122, diastolic: 78 },
-  { date: "Jul 14", systolic: 118, diastolic: 79 },
-  { date: "Jul 15", systolic: 125, diastolic: 82 },
-  { date: "Jul 16", systolic: 122, diastolic: 80 },
-  { date: "Jul 17", systolic: 128, diastolic: 85 },
-  { date: "Jul 18", systolic: 126, diastolic: 83 },
-  { date: "Jul 19", systolic: 125, diastolic: 81 },
-  { date: "Jul 20", systolic: 124, diastolic: 80 },
-];
-
 export const dailyImprovementStats: DailyImprovementStat[] = [
   { date: 'Jun 21', mood: 7, energy: 6 },
   { date: 'Jun 22', mood: 6, energy: 5 },
@@ -183,3 +160,5 @@ export const dailyImprovementStats: DailyImprovementStat[] = [
   { date: 'Jul 19', mood: 9, energy: 8 },
   { date: 'Jul 20', mood: 8, energy: 7 },
 ];
+
+    
