@@ -42,6 +42,22 @@ export default function LoginPage() {
     localStorage.setItem("userRole", role);
     router.push("/dashboard");
   };
+  
+  const handleHintClick = () => {
+    const testEmail = 'test@test.com';
+    const testPassword = 'password';
+    const testRole = 'patient';
+
+    setIdentity(testEmail);
+    setPassword(testPassword);
+    setRole(testRole);
+    
+    // Use a timeout to allow state to update before logging in
+    setTimeout(() => {
+        localStorage.setItem("userRole", testRole);
+        router.push("/dashboard");
+    }, 100);
+  };
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background p-4">
@@ -55,7 +71,12 @@ export default function LoginPage() {
           </CardTitle>
           <CardDescription>
             Your centralized health information hub. <br />
-            For testing, use email `test@test.com` and password `password`.
+            <span
+              className="cursor-pointer text-primary underline"
+              onClick={handleHintClick}
+            >
+              For testing, use email `test@test.com` and password `password`.
+            </span>
           </CardDescription>
         </CardHeader>
         <CardContent>
