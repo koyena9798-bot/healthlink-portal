@@ -1,12 +1,15 @@
 import {
   Patient,
   Doctor,
+  Guardian,
   MedicalRecord,
   MedicalDocument,
   HealthStat,
   Appointment,
   DailyImprovementStat,
 } from "./types";
+
+// --- DATA GENERATION ---
 
 export const doctors: Doctor[] = [
   {
@@ -23,83 +26,57 @@ export const doctors: Doctor[] = [
   },
 ];
 
-export const patients: Patient[] = [
+export const guardians: Guardian[] = Array.from({ length: 10 }, (_, i) => ({
+    id: `guard${i + 1}`,
+    name: `Guardian ${i + 1}`,
+    avatarUrl: `https://picsum.photos/seed/guard${i + 1}/100/100`,
+}));
+
+export const patients: Patient[] = Array.from({ length: 50 }, (_, i) => ({
+  id: `pat${i + 1}`,
+  name: `Patient ${i + 1}`,
+  age: Math.floor(Math.random() * 80) + 5,
+  gender: i % 2 === 0 ? "Male" : "Female",
+  avatarUrl: `https://picsum.photos/seed/pat${i + 1}/100/100`,
+  guardianId: guardians[Math.floor(i / 5)].id,
+}));
+
+
+// --- MOCK DATA FOR A SINGLE PATIENT FOR DEMO PURPOSES ---
+
+const DEMO_PATIENT_ID = 'pat1';
+
+export const appointments: Appointment[] = [
   {
-    id: "pat1",
-    name: "Alex Johnson",
-    age: 45,
-    gender: "Male",
-    avatarUrl: "https://picsum.photos/seed/pat1/100/100",
+    id: "appt1",
+    patientId: DEMO_PATIENT_ID,
+    date: "2024-08-05",
+    time: "10:00 AM",
+    doctor: doctors[0],
+    reason: "Quarterly Cardiology Check-up",
   },
   {
-    id: "pat2",
-    name: "Maria Garcia",
-    age: 8,
-    gender: "Female",
-    avatarUrl: "https://picsum.photos/seed/pat2/100/100",
+    id: "appt2",
+    patientId: DEMO_PATIENT_ID,
+    date: "2024-08-12",
+    time: "02:30 PM",
+    doctor: doctors[1],
+    reason: "Pediatric Follow-up",
   },
   {
-    id: "pat3",
-    name: "James Smith",
-    age: 68,
-    gender: "Male",
-    avatarUrl: "https://picsum.photos/seed/pat3/100/100",
-  },
-  {
-    id: 'pat4',
-    name: 'Emily White',
-    age: 32,
-    gender: 'Female',
-    avatarUrl: 'https://picsum.photos/seed/pat4/100/100',
-  },
-  {
-    id: 'pat5',
-    name: 'Michael Brown',
-    age: 55,
-    gender: 'Male',
-    avatarUrl: 'https://picsum.photos/seed/pat5/100/100',
-  },
-  {
-    id: 'pat6',
-    name: 'Jessica Davis',
-    age: 28,
-    gender: 'Female',
-    avatarUrl: 'https://picsum.photos/seed/pat6/100/100',
-  },
-  {
-    id: 'pat7',
-    name: 'David Wilson',
-    age: 72,
-    gender: 'Male',
-    avatarUrl: 'https://picsum.photos/seed/pat7/100/100',
-  },
-  {
-    id: 'pat8',
-    name: 'Sophia Martinez',
-    age: 12,
-    gender: 'Female',
-    avatarUrl: 'https://picsum.photos/seed/pat8/100/100',
-  },
-  {
-    id: 'pat9',
-    name: 'Daniel Anderson',
-    age: 41,
-    gender: 'Male',
-    avatarUrl: 'https://picsum.photos/seed/pat9/100/100',
-  },
-  {
-    id: 'pat10',
-    name: 'Linda Thomas',
-    age: 61,
-    gender: 'Female',
-    avatarUrl: 'https://picsum.photos/seed/pat10/100/100',
+    id: 'appt3',
+    patientId: DEMO_PATIENT_ID,
+    date: '2024-08-20',
+    time: '11:00 AM',
+    doctor: doctors[0],
+    reason: 'Annual Physical Exam',
   },
 ];
 
 export const medicalRecords: MedicalRecord[] = [
   {
     id: "rec1",
-    patientId: "pat1",
+    patientId: DEMO_PATIENT_ID,
     date: "2024-05-15",
     doctor: doctors[0],
     type: "Treatment",
@@ -109,57 +86,22 @@ export const medicalRecords: MedicalRecord[] = [
   },
   {
     id: "rec2",
-    patientId: "pat1",
+    patientId: DEMO_PATIENT_ID,
     date: "2024-05-15",
     doctor: doctors[0],
     type: "Prescription",
     title: "Atorvastatin 20mg",
     details: "Take one tablet daily at bedtime.",
   },
-  {
-    id: "rec3",
-    patientId: "pat2",
-    date: "2024-05-20",
-    doctor: doctors[1],
-    type: "Treatment",
-    title: "Annual Check-up",
-    details: "Normal growth and development. Vaccinations up to date.",
-  },
-  {
-    id: "rec4",
-    patientId: "pat3",
-    date: "2024-04-10",
-    doctor: doctors[0],
-    type: "Report",
-    title: "MRI Brain Scan",
-    details: "No significant changes observed since the last scan.",
-    remarks: "Continue monitoring for any new symptoms. Follow-up in 6 months.",
-  },
 ];
 
 export const medicalDocuments: MedicalDocument[] = [
   {
     id: "doc-rec1",
-    patientId: "pat1",
+    patientId: DEMO_PATIENT_ID,
     title: "Echocardiogram Results",
     type: "Lab Report",
     uploadDate: "2024-03-20",
-    fileUrl: "#",
-  },
-  {
-    id: "doc-rec2",
-    patientId: "pat1",
-    title: "Prescription - May 2024",
-    type: "Prescription",
-    uploadDate: "2024-05-15",
-    fileUrl: "#",
-  },
-  {
-    id: "doc-rec3",
-    patientId: "pat3",
-    title: "Brain MRI Scan",
-    type: "Scan",
-    uploadDate: "2024-04-11",
     fileUrl: "#",
   },
 ];
@@ -178,57 +120,6 @@ export const healthStats: HealthStat[] = [
     medicationTaken: true,
     bloodPressure: { systolic: 122, diastolic: 80 },
     notes: "Energy levels were good today."
-  },
-  {
-    date: "2024-07-17",
-    symptoms: "Feeling tired.",
-    medicationTaken: false,
-    bloodPressure: { systolic: 128, diastolic: 85 },
-    notes: "Skipped evening medication by mistake. Feeling a bit off.",
-  },
-  {
-    date: '2024-07-18',
-    symptoms: 'Feeling great',
-    medicationTaken: true,
-    bloodPressure: {systolic: 120, diastolic: 78},
-    notes: "Guardian note: Patient seems to be in good spirits."
-  },
-  {
-    date: '2024-07-19',
-    symptoms: 'Knee pain after jogging.',
-    medicationTaken: false,
-    notes: "Doctor's note: Advised patient to rest and apply ice. If pain persists, schedule a visit."
-  },
-];
-
-export const appointments: Appointment[] = [
-  {
-    id: "appt1",
-    date: "2024-08-05",
-    time: "10:00 AM",
-    doctor: doctors[0],
-    reason: "Quarterly Cardiology Check-up",
-  },
-  {
-    id: "appt2",
-    date: "2024-08-12",
-    time: "02:30 PM",
-    doctor: doctors[1],
-    reason: "Pediatric Follow-up",
-  },
-  {
-    id: 'appt3',
-    date: '2024-08-20',
-    time: '11:00 AM',
-    doctor: doctors[0],
-    reason: 'Annual Physical Exam',
-  },
-  {
-    id: 'appt4',
-    date: '2024-09-01',
-    time: '09:00 AM',
-    doctor: doctors[1],
-    reason: 'Follow-up on skin condition',
   },
 ];
 

@@ -14,6 +14,7 @@ export type Patient = {
   age: number;
   gender: "Male" | "Female" | "Other";
   avatarUrl: string;
+  guardianId?: string;
 };
 
 export type Doctor = {
@@ -21,6 +22,12 @@ export type Doctor = {
   name: string;
   specialty: string;
   avatarUrl: string;
+};
+
+export type Guardian = {
+    id: string;
+    name: string;
+    avatarUrl: string;
 };
 
 export type MedicalRecord = {
@@ -56,6 +63,7 @@ export type HealthStat = {
 
 export type Appointment = {
   id: string;
+  patientId: string;
   date: string;
   time: string;
   doctor: Doctor;

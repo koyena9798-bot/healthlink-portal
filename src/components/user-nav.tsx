@@ -16,12 +16,11 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { User, UserRole } from "@/lib/types";
-import { patients, doctors } from "@/lib/data";
+import { patients, doctors, guardians } from "@/lib/data";
 
 const generateUserProfiles = () => {
     const profiles: Record<string, User> = {};
   
-    // Add patients
     patients.forEach(p => {
         const email = `${p.name.split(' ').join('.').toLowerCase()}@example.com`;
         profiles[email] = {
@@ -31,7 +30,6 @@ const generateUserProfiles = () => {
         };
     });
 
-    // Add doctors
     doctors.forEach(d => {
         const email = `${d.name.split(' ').join('.').toLowerCase()}@example.com`;
         profiles[email] = {
@@ -41,27 +39,40 @@ const generateUserProfiles = () => {
         };
     });
     
-    // Add guardian
-    const guardianEmail = 'dana.scully@example.com';
-    profiles[guardianEmail] = { id: 'guard1', name: 'Dana Scully', email: guardianEmail, avatarUrl: 'https://picsum.photos/seed/guard1/100/100', role: 'guardian' };
+    guardians.forEach(g => {
+        const email = `${g.name.split(' ').join('.').toLowerCase()}@example.com`;
+        profiles[email] = {
+            ...g,
+            role: 'guardian',
+            email: email,
+        };
+    });
     
     // Add default test users for hints
-    profiles['alex.johnson@example.com'] = {
+    profiles['patient.1@example.com'] = {
         id: "pat1",
-        name: "Alex Johnson",
+        name: "Patient 1",
         age: 45,
         gender: "Male",
         avatarUrl: "https://picsum.photos/seed/pat1/100/100",
         role: "patient",
-        email: "alex.johnson@example.com",
+        email: "patient.1@example.com",
+        guardianId: 'guard1',
     };
-     profiles['dr.evelyn.reed@example.com'] = {
+    profiles['dr.evelyn.reed@example.com'] = {
         id: "doc1",
         name: "Dr. Evelyn Reed",
         specialty: "Cardiologist",
         avatarUrl: "https://picsum.photos/seed/doc1/100/100",
         role: "doctor",
         email: "dr.evelyn.reed@example.com",
+    };
+    profiles['guardian.1@example.com'] = {
+         id: 'guard1', 
+         name: 'Guardian 1', 
+         email: 'guardian.1@example.com', 
+         avatarUrl: 'https://picsum.photos/seed/guard1/100/100', 
+         role: 'guardian' 
     };
 
     return profiles;
@@ -101,7 +112,11 @@ export function UserNav() {
   }
   
   const getInitials = (name: string) => {
-    return name.split(' ').map(n => n[0]).join('');
+    const parts = name.split(' ');
+    if (parts.length > 1) {
+        return parts[0][0] + parts[1][0];
+    }
+    return name.substring(0, 2);
   }
 
   return (

@@ -76,8 +76,8 @@ export default function LoginPage() {
             Your centralized health information hub. <br />
             <div className="text-xs mt-2">
                 For testing, click to log in as a:
-                <span className="cursor-pointer text-primary underline ml-1" onClick={() => handleHintClick('patient', 'alex.johnson@example.com')}>Patient</span>,
-                <span className="cursor-pointer text-primary underline ml-1" onClick={() => handleHintClick('guardian', 'dana.scully@example.com')}>Guardian</span>,
+                <span className="cursor-pointer text-primary underline ml-1" onClick={() => handleHintClick('patient', 'patient.1@example.com')}>Patient</span>,
+                <span className="cursor-pointer text-primary underline ml-1" onClick={() => handleHintClick('guardian', 'guardian.1@example.com')}>Guardian</span>,
                 <span className="cursor-pointer text-primary underline ml-1" onClick={() => handleHintClick('doctor', 'dr.evelyn.reed@example.com')}>Doctor</span>.
             </div>
           </CardDescription>
