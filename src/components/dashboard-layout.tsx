@@ -85,7 +85,10 @@ export default function DashboardLayout({
   const handlePatientChange = (patientId: string) => {
     setActivePatient(patientId);
     localStorage.setItem("activePatient", patientId);
+    // A full page reload is a simple way to ensure all components depending on activePatient are updated.
+    // For a more optimized approach, you could use a global state management library.
     router.push(pathname + '?patient=' + patientId);
+    router.refresh();
   };
 
 
@@ -103,12 +106,6 @@ export default function DashboardLayout({
           <SelectValue placeholder="Select Patient" />
         </SelectTrigger>
         <SelectContent>
-            <SelectItem value="all">
-                <div className="flex items-center gap-2">
-                    <Users className="h-4 w-4" />
-                    <span>All Patients</span>
-                </div>
-            </SelectItem>
           {patients.map((p) => (
             <SelectItem key={p.id} value={p.id}>
               <div className="flex items-center gap-2">
