@@ -79,10 +79,10 @@ If you see an error like `fatal: Authentication failed` or `Invalid username or 
 
 Your computer might have saved an old, incorrect password or token. You need to make sure Git is using your new, correct Personal Access Token.
 
-### The Solution
+### The Solution: Force Git to Ask for a New Token
 
 1.  **Generate a New Token:** Go to your [GitHub Personal Access Token settings](https://github.com/settings/tokens).
-    *   Delete any old tokens you are no longer using.
+    *   Delete any old tokens you are no longer using (especially any you have posted publicly).
     *   Click **Generate new token**.
     *   Give it a name (like "My-Laptop-Key").
     *   **Crucially, you MUST check the box for `repo`** to give it the correct permissions.
@@ -93,7 +93,10 @@ Your computer might have saved an old, incorrect password or token. You need to 
     *   Now, run this command in your terminal, which will clear the old remote and add a new one that specifies your username. **Replace `<username>` and `<repo-url>` with your own details.**
 
     ```bash
+    # This command removes the old, broken link
     git remote remove origin
+
+    # This command adds a new link that includes your username to help force re-authentication
     git remote add origin https://<username>@<repo-url>
 
     # Example:
