@@ -22,6 +22,7 @@ const generateUserProfiles = () => {
     const profiles: Record<string, User> = {};
   
     patients.forEach(p => {
+        if (!p.name) return;
         const email = `${p.name.split(' ').join('.').toLowerCase()}@example.com`;
         profiles[email] = {
             ...p,
@@ -31,6 +32,7 @@ const generateUserProfiles = () => {
     });
 
     doctors.forEach(d => {
+        if (!d.name) return;
         const email = `${d.name.split(' ').join('.').toLowerCase()}@example.com`;
         profiles[email] = {
             ...d,
@@ -40,6 +42,7 @@ const generateUserProfiles = () => {
     });
     
     guardians.forEach(g => {
+        if (!g.name) return;
         const email = `${g.name.split(' ').join('.').toLowerCase()}@example.com`;
         profiles[email] = {
             ...g,
@@ -112,6 +115,7 @@ export function UserNav() {
   }
   
   const getInitials = (name: string) => {
+    if (!name) return "";
     const parts = name.split(' ');
     if (parts.length > 1) {
         return parts[0][0] + parts[1][0];
