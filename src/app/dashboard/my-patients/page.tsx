@@ -76,7 +76,7 @@ export default function MyPatientsPage() {
             patientCount: patientDataForAI.length,
           });
           setAtRiskSummary(summary);
-        } catch (error) => {
+        } catch (error) {
           console.error("Failed to get AI summary:", error);
           setAtRiskSummary(null); // Set to null on error
         } finally {
@@ -98,7 +98,7 @@ export default function MyPatientsPage() {
     if (!name) return "";
     const parts = name.split(" ");
     if (parts.length > 1) {
-      return parts[0][0] + parts[1][0];
+      return (parts[0][0] || '') + (parts[1][0] || '');
     }
     return name.substring(0, 2);
   };
