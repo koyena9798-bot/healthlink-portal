@@ -52,6 +52,9 @@ Now, use the URL you just copied to link your local project to the one on GitHub
 
 ```bash
 # Link your local repository to the remote one on GitHub
+# If you get an error that "remote origin already exists", run this instead:
+# git remote set-url origin https://github.com/your-username/your-repo-name.git
+
 git remote add origin https://github.com/your-username/your-repo-name.git
 
 # Push your code from your computer to GitHub
@@ -68,3 +71,41 @@ When you run `git push`, you will be prompted for your GitHub username and passw
 If you have posted your token publicly, please delete it and create a new one for your security. **Never share your tokens.**
 
 ---
+## Troubleshooting: Authentication Failed
+
+If you see an error like `fatal: Authentication failed` or `Invalid username or token`, it means the credentials Git is using are incorrect.
+
+### The Problem
+
+Your computer might have saved an old, incorrect password or token. You need to make sure Git is using your new, correct Personal Access Token.
+
+### The Solution
+
+1.  **Generate a New Token:** Go to your [GitHub Personal Access Token settings](https://github.com/settings/tokens).
+    *   Delete any old tokens you are no longer using.
+    *   Click **Generate new token**.
+    *   Give it a name (like "My-Laptop-Key").
+    *   **Crucially, you MUST check the box for `repo`** to give it the correct permissions.
+    *   Click "Generate token" and copy the token immediately. You won't be able to see it again.
+
+2.  **Update Your Credentials on Your Computer:** The easiest way to force Git to ask for the new token is to include your username in the remote URL.
+    *   First, get your correct repository URL from GitHub (e.g., `https://github.com/koyena9798/health-management.git`).
+    *   Now, run this command in your terminal, which will clear the old remote and add a new one that specifies your username. **Replace `<username>` and `<repo-url>` with your own details.**
+
+    ```bash
+    git remote remove origin
+    git remote add origin https://<username>@<repo-url>
+
+    # Example:
+    # git remote add origin https://koyena9798@github.com/koyena9798/health-management.git
+    ```
+
+3.  **Push Again:** Now, try the push command one more time.
+
+    ```bash
+    git push -u origin main
+    ```
+    *   It should now prompt you for a **Password**.
+    *   **Paste your new Personal Access Token** here.
+
+This process ensures that you are using the correct, fresh credentials.
