@@ -4,6 +4,35 @@ This is a Next.js project created in Firebase Studio.
 
 ---
 
+## How to Get This Project on Your Local Computer
+
+There are two main ways to download your project code to your own computer.
+
+### Method 1: Clone with Git (Recommended)
+
+This is the best method because it allows you to keep your local code in sync with your work in Studio.
+
+**Prerequisite:** You must first successfully push your project to a GitHub repository by following the steps in the sections below.
+
+Once your code is on GitHub, open a terminal or command prompt **on your own computer** and run the following command. This will create a new folder named `health-management` containing all your project files.
+
+```bash
+git clone https://github.com/koyena9798/health-management.git
+```
+
+### Method 2: Download as a ZIP file (Simpler)
+
+If you just want a one-time copy of your code and don't want to use Git on your local machine, you can download it as a ZIP file.
+
+**Prerequisite:** You must first successfully push your project to a GitHub repository.
+
+1.  Go to your repository page on GitHub: [https://github.com/koyena9798/health-management](https://github.com/koyena9798/health-management)
+2.  Click the green **`< > Code`** button.
+3.  In the dropdown menu that appears, click **"Download ZIP"**.
+4.  This will save a `.zip` file of your entire project to your computer, which you can then unzip.
+
+---
+
 ## How to Add This Project to GitHub (from the beginning)
 
 This guide will walk you through putting your project code into a new GitHub repository. You will need to run these commands in your own terminal or command prompt on your computer.
