@@ -15,7 +15,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { User } from "@/lib/types";
+import { User, Patient, Doctor, Guardian } from "@/lib/types";
 import { patients, doctors, guardians } from "@/lib/data";
 
 const generateUserProfiles = () => {
@@ -23,7 +23,7 @@ const generateUserProfiles = () => {
   
     patients.forEach(p => {
         if (!p.name) return;
-        const email = `${p.name.split(' ').join('.').toLowerCase()}@example.com`;
+        const email = `patient.${p.id.replace('pat', '')}@example.com`;
         profiles[email] = {
             ...p,
             role: 'patient',
@@ -33,7 +33,7 @@ const generateUserProfiles = () => {
 
     doctors.forEach(d => {
         if (!d.name) return;
-        const email = `${d.name.split(' ').join('.').toLowerCase()}@example.com`;
+        const email = `dr.${d.name.split(' ')[1].toLowerCase()}.${d.name.split(' ')[2].toLowerCase()}@example.com`;
         profiles[email] = {
             ...d,
             role: 'doctor',
@@ -43,7 +43,7 @@ const generateUserProfiles = () => {
     
     guardians.forEach(g => {
         if (!g.name) return;
-        const email = `${g.name.split(' ').join('.').toLowerCase()}@example.com`;
+        const email = `guardian.${g.id.replace('guard', '')}@example.com`;
         profiles[email] = {
             ...g,
             role: 'guardian',
@@ -51,10 +51,9 @@ const generateUserProfiles = () => {
         };
     });
     
-    // Add default test users for hints
     profiles['patient.1@example.com'] = {
         id: "pat1",
-        name: "Patient 1",
+        name: "James Smith",
         age: 45,
         gender: "Male",
         avatarUrl: "https://picsum.photos/seed/pat1/100/100",
@@ -72,7 +71,7 @@ const generateUserProfiles = () => {
     };
     profiles['guardian.1@example.com'] = {
          id: 'guard1', 
-         name: 'Guardian 1', 
+         name: 'Mary Johnson', 
          email: 'guardian.1@example.com', 
          avatarUrl: 'https://picsum.photos/seed/guard1/100/100', 
          role: 'guardian' 
@@ -86,39 +85,37 @@ const userProfiles = generateUserProfiles();
 export function UserNav() {
   const router = useRouter();
   const [user, setUser] = useState<User | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     const userId = localStorage.getItem("userId") as string;
     
-    let userToSet = null;
-
     if (userId && userProfiles[userId]) {
-        userToSet = userProfiles[userId];
-    } 
-    
-    if (userToSet) {
-        setUser(userToSet);
+        setUser(userProfiles[userId]);
     } else {
-      // Fallback to prevent staying on a page without a valid user
+      // If no valid user ID is found, redirect to login page.
       router.push('/');
     }
+    setIsLoading(false);
   }, [router]);
 
   const handleLogout = () => {
     localStorage.removeItem("userRole");
     localStorage.removeItem("userId");
+    localStorage.removeItem("activePatient");
     router.push("/");
   };
   
-  if (!user) {
+  if (isLoading || !user) {
+    // Show a skeleton or null while loading or if user is not found
     return null;
   }
   
-  const getInitials = (name: string) => {
+  const getInitials = (name?: string) => {
     if (!name) return "";
     const parts = name.split(' ');
     if (parts.length > 1) {
-        return parts[0][0] + parts[1][0];
+        return (parts[0][0] || '') + (parts[1][0] || '');
     }
     return name.substring(0, 2);
   }
