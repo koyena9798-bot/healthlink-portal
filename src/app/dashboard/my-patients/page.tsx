@@ -76,7 +76,7 @@ export default function MyPatientsPage() {
             patientCount: patientDataForAI.length,
           });
           setAtRiskSummary(summary);
-        } catch (error) {
+        } catch (error) => {
           console.error("Failed to get AI summary:", error);
           setAtRiskSummary(null); // Set to null on error
         } finally {
@@ -95,6 +95,7 @@ export default function MyPatientsPage() {
   };
 
   const getInitials = (name: string) => {
+    if (!name) return "";
     const parts = name.split(" ");
     if (parts.length > 1) {
       return parts[0][0] + parts[1][0];
@@ -185,6 +186,7 @@ export default function MyPatientsPage() {
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {myPatients.map((patient) => (
+         patient && patient.name && (
           <Card key={patient.id}>
             <CardHeader className="flex-row items-center gap-4 space-y-0">
               <Avatar className="h-12 w-12">
@@ -217,6 +219,7 @@ export default function MyPatientsPage() {
               </Button>
             </CardFooter>
           </Card>
+         )
         ))}
       </div>
     </div>
